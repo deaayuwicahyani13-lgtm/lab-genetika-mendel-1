@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorium Genetika Mendel — Hukum Mendel I (IPA Kelas IX)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            botani: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            },
+            ercis: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4faf6;
+      color: #1e293b;
+      transition: font-size 0.2s ease, background-color 0.2s ease;
+    }
+
+    /* Mode Proyektor: Perbesar skala font & kontras */
+    body.projector-mode {
+      font-size: 115%;
+      background-color: #ffffff;
+    }
+    body.projector-mode .card-surface {
+      border-width: 2px;
+      border-color: #15803d;
+      box-shadow: 0 10px 25px -5px rgba(21, 128, 61, 0.15);
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .animate-pulse-gentle {
+      animation: pulseRing 2.5s ease-in-out infinite;
+    }
+
+    /* Animasi Pemisahan Alel (Segregasi) */
+    .allele-paired-left {
+      transform: translateX(0px);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .allele-paired-right {
+      transform: translateX(0px);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .segregated .allele-paired-left {
+      transform: translateX(-28px);
+    }
+    .segregated .allele-paired-right {
+      transform: translateX(28px);
+    }
+
+    /* Transisi Tab */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.35s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0fdf4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #86efac;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #22c55e;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification (Pengganti alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 max-w-sm">
+    <div id="toast-content" class="flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl border font-semibold text-sm bg-white text-slate-800 border-botani-500">
+      <span id="toast-icon" class="text-xl">🌱</span>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- Header Utama -->
+  <header class="bg-gradient-to-r from-botani-800 via-botani-700 to-emerald-700 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Identitas Aplikasi -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-ercis-400 text-botani-900 flex items-center justify-center shadow-md shrink-0">
+            <!-- Ikon Polong Ercis SVG -->
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+              <path d="M10 46C14 24 34 10 54 12C52 32 38 50 14 52C11 52 9 49 10 46Z" fill="#15803d" stroke="#fef08a" stroke-width="3"/>
+              <circle cx="23" cy="40" r="5.5" fill="#facc15"/>
+              <circle cx="34" cy="31" r="5.5" fill="#facc15"/>
+              <circle cx="44" cy="21" r="5" fill="#facc15"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-botani-900/60 text-ercis-300 rounded-full border border-ercis-300/30">
+                IPA Kelas IX SMP/MTs • Fase D • Sem. Genap 2026/2027
+              </span>
+              <span class="px-2.5 py-0.5 text-xs font-semibold bg-white/15 text-white rounded-full">
+                Discovery Learning • Deep Learning (2 × 40 Menit)
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight mt-0.5">
+              Laboratorium Genetika Mendel — Hukum Mendel I
+            </h1>
+          </div>
+        </div>
+
+        <!-- Kontrol Cepat (Timer RPP, CP/TP, Mode Proyektor & Layar Penuh) -->
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <!-- Timer Kelas 2x40 Menit -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-botani-950/60 border border-white/20 text-xs sm:text-sm font-bold">
+            <span id="timer-phase-badge" class="px-2 py-0.5 rounded-md bg-ercis-400 text-botani-950 text-[11px] font-extrabold">Pendahuluan 10m</span>
+            <span id="class-timer-display" class="font-mono font-extrabold text-white tracking-wider px-1">10:00</span>
+            <button onclick="toggleClassTimer()" id="btn-timer-toggle" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs" title="Mulai / Jeda Timer">▶</button>
+            <button onclick="cycleTimerPhase()" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-ercis-300 text-xs" title="Ganti Tahap Waktu (10m / 60m / 10m)">↻</button>
+          </div>
+
+          <button onclick="toggleCPModal()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-bold border border-white/25 shadow-sm"
+            title="Lihat Identitas RPP, Capaian & 5 Tujuan Pembelajaran">
+            <span>📋</span>
+            <span>CP & 5 TP</span>
+          </button>
+
+          <button onclick="toggleProjectorMode()" id="btn-projector"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-bold border border-white/25 shadow-sm"
+            title="Perbesar teks & kontras untuk tampilan LCD Kelas">
+            <svg class="w-4 h-4 text-ercis-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+            <span id="projector-label">Mode Proyektor</span>
+          </button>
+
+          <button onclick="toggleFullscreen()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ercis-400 hover:bg-ercis-300 text-botani-950 active:scale-95 transition text-xs sm:text-sm font-extrabold shadow-sm"
+            title="Layar Penuh">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+            <span class="hidden sm:inline">Layar Penuh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi Tahap Discovery Learning -->
+      <nav aria-label="Tahapan Pembelajaran" class="mt-3.5 pt-2.5 border-t border-white/15 overflow-x-auto pb-1">
+        <div class="flex items-center gap-2 min-w-max">
+          <button onclick="switchTab(1)" id="tab-btn-1" class="tab-nav-btn active flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-botani-800 shadow">
+            <span class="w-6 h-6 rounded-lg bg-botani-600 text-white flex items-center justify-center text-xs font-extrabold">1</span>
+            <span>Pendahuluan & Pemantik (10m)</span>
+          </button>
+          <button onclick="switchTab(2)" id="tab-btn-2" class="tab-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-white hover:bg-white/20">
+            <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-extrabold">2</span>
+            <span>Konsep & Kartu Alel B/b</span>
+          </button>
+          <button onclick="switchTab(3)" id="tab-btn-3" class="tab-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-white hover:bg-white/20">
+            <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-extrabold">3</span>
+            <span>Lab Persilangan & LKPD</span>
+          </button>
+          <button onclick="switchTab(4)" id="tab-btn-4" class="tab-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-white hover:bg-white/20">
+            <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-extrabold">4</span>
+            <span>Presentasi, Rubrik & Kesimpulan</span>
+          </button>
+          <button onclick="switchTab(5)" id="tab-btn-5" class="tab-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-white hover:bg-white/20">
+            <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-extrabold">5</span>
+            <span>Penutup, Sumatif & Refleksi (10m)</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: PENDAHULUAN, STIMULATION, PROBLEM STATEMENT & DIAGNOSTIK      -->
+    <!-- ===================================================================== -->
+    <section id="tab-1" class="tab-panel active space-y-6">
+      <!-- Banner Tujuan Pembelajaran -->
+      <div class="card-surface bg-white rounded-3xl p-5 sm:p-6 border border-botani-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-botani-100 text-botani-800">
+            🔍 Pendahuluan (10 Menit) • Tahap 1 & 2: Stimulation & Problem Statement
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            Mengapa Sifat Induk Dapat Muncul pada Keturunannya?
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Amati perbedaan bentuk biji tanaman kacang ercis (<em>Pisum sativum</em>) yang diteliti Gregor Mendel, lalu jawab pertanyaan pemantik dan asesmen diagnostik awal!
+          </p>
+        </div>
+        <div class="bg-botani-50 border border-botani-200 rounded-2xl p-3.5 shrink-0 max-w-md">
+          <div class="flex items-center justify-between mb-1">
+            <p class="text-xs font-bold text-botani-800 uppercase tracking-wider">🎯 5 Tujuan Pembelajaran (TP):</p>
+            <button onclick="toggleCPModal()" class="text-xs font-extrabold text-botani-700 underline">Detail CP & TP</button>
+          </div>
+          <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+            <li>Menjelaskan pengertian Hukum Mendel I dengan benar.</li>
+            <li>Mengidentifikasi perbedaan sifat dominan & resesif.</li>
+            <li>Menjelaskan proses pemisahan alel saat pembentukan gamet.</li>
+            <li>Menyelesaikan persilangan monohibrid dengan diagram.</li>
+            <li>Mengomunikasikan hasil diskusi secara sederhana.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Perbandingan Interaktif Biji Kacang Ercis -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Kolom Kiri: Visualisasi Biji Bulat vs Keriput -->
+        <div class="lg:col-span-7 card-surface bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>🌱</span> Objek Pengamatan: Biji Kacang Ercis (<em>Pisum sativum</em>)
+            </h3>
+            <span class="text-xs font-semibold text-botani-700 bg-botani-100 px-2.5 py-1 rounded-lg">Klik biji untuk inspeksi</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Kartu Biji Bulat -->
+            <button onclick="inspectPea('bulat')" id="pea-card-bulat"
+              class="text-left p-5 rounded-2xl border-2 border-botani-500 bg-botani-50/70 hover:bg-botani-50 transition-all shadow-sm group focus:outline-none">
+              <div class="flex justify-between items-start">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-botani-600 text-white">SIFAT DOMINAN (B)</span>
+                <span class="text-xs font-bold text-botani-700">Klik Detail</span>
+              </div>
+              <div class="my-4 flex justify-center">
+                <!-- Ilustrasi SVG Biji Bulat Halus -->
+                <svg class="w-28 h-28 animate-float drop-shadow-md" viewBox="0 0 120 120">
+                  <defs>
+                    <radialGradient id="roundGrad" cx="35%" cy="30%" r="65%">
+                      <stop offset="0%" stop-color="#fef08a"/>
+                      <stop offset="55%" stop-color="#eab308"/>
+                      <stop offset="100%" stop-color="#a16207"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="46" fill="url(#roundGrad)" stroke="#854d0e" stroke-width="2.5"/>
+                  <ellipse cx="44" cy="42" rx="12" ry="7" transform="rotate(-25 44 42)" fill="#ffffff" opacity="0.55"/>
+                </svg>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 text-center">Biji Bulat (Halus)</h4>
+              <p class="text-xs sm:text-sm text-slate-600 text-center mt-1">
+                Permukaan licin, penuh, dan bulat sempurna. Dikodekan oleh alel dominan <strong>B</strong>.
+              </p>
+            </button>
+
+            <!-- Kartu Biji Keriput -->
+            <button onclick="inspectPea('keriput')" id="pea-card-keriput"
+              class="text-left p-5 rounded-2xl border-2 border-slate-200 bg-amber-50/40 hover:bg-amber-50/80 transition-all shadow-sm group focus:outline-none">
+              <div class="flex justify-between items-start">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-600 text-white">SIFAT RESESIF (b)</span>
+                <span class="text-xs font-bold text-amber-700">Klik Detail</span>
+              </div>
+              <div class="my-4 flex justify-center">
+                <!-- Ilustrasi SVG Biji Keriput -->
+                <svg class="w-28 h-28 drop-shadow-md" viewBox="0 0 120 120">
+                  <defs>
+                    <radialGradient id="wrinkleGrad" cx="38%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#fde68a"/>
+                      <stop offset="60%" stop-color="#d97706"/>
+                      <stop offset="100%" stop-color="#78350f"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Bentuk tidak rata / berkerut -->
+                  <path d="M60 15 C74 14, 88 22, 96 34 C105 46, 103 63, 98 76 C92 90, 78 102, 62 103 C45 104, 29 96, 22 82 C15 68, 17 48, 26 35 C34 22, 46 16, 60 15 Z"
+                    fill="url(#wrinkleGrad)" stroke="#78350f" stroke-width="2.5"/>
+                  <!-- Garis-garis kerutan -->
+                  <path d="M36 42 Q52 50 45 68" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M78 36 Q65 55 82 72" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M48 80 Q62 72 72 86" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M55 28 Q62 42 54 52" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 text-center">Biji Keriput</h4>
+              <p class="text-xs sm:text-sm text-slate-600 text-center mt-1">
+                Permukaan berlekuk-lekuk/kisut. Dikodekan oleh alel resesif <strong>b</strong>.
+              </p>
+            </button>
+          </div>
+
+          <!-- Panel Detail Inspeksi Biji -->
+          <div id="pea-inspection-box" class="mt-4 p-4 rounded-2xl bg-botani-50 border border-botani-200 text-sm text-slate-800">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl">🔬</span>
+              <div>
+                <h5 id="pea-inspect-title" class="font-extrabold text-botani-900">Hasil Pengamatan: Kacang Ercis Biji Bulat (Dominan)</h5>
+                <p id="pea-inspect-desc" class="mt-1 text-slate-700 leading-relaxed">
+                  Biji bulat mengandung pati amilopektin yang banyak sehingga menahan air dengan baik dan permukaannya tetap licin saat kering. Dalam genetika Mendel, sifat bulat bersifat <strong>dominan (B)</strong> sehingga menutupi ekspresi sifat keriput apabila berada dalam satu pasangan (<strong>Bb</strong>).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Preview Eksperimen Mendel -->
+          <div class="mt-5 pt-4 border-t border-slate-200">
+            <h4 class="text-sm font-extrabold text-slate-800 mb-2.5 flex items-center gap-2">
+              <span>📜</span> Misteri Eksperimen Gregor Mendel (1865):
+            </h4>
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+              <div class="p-2 rounded-xl bg-white shadow-xs">
+                <span class="text-[11px] font-bold uppercase text-slate-500">Induk (P)</span>
+                <div class="font-extrabold text-botani-700 text-sm sm:text-base mt-0.5">Bulat × Keriput</div>
+                <div class="text-xs text-slate-500">(Galur Murni)</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white shadow-xs">
+                <span class="text-[11px] font-bold uppercase text-slate-500">Keturunan 1 (F1)</span>
+                <div class="font-extrabold text-botani-700 text-sm sm:text-base mt-0.5">100% Bulat!</div>
+                <div class="text-xs text-amber-600 font-semibold">Ke mana sifat keriput?</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white shadow-xs">
+                <span class="text-[11px] font-bold uppercase text-slate-500">Keturunan 2 (F2)</span>
+                <div class="font-extrabold text-botani-700 text-sm sm:text-base mt-0.5">3 Bulat : 1 Keriput</div>
+                <div class="text-xs text-botani-600 font-semibold">Muncul kembali!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Pertanyaan Pemantik & Papan Hipotesis Kelas -->
+        <div class="lg:col-span-5 card-surface bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+              💡 Problem Statement (Identifikasi Masalah)
+            </span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-2">
+              Pertanyaan Pemantik Diskusi Kelas
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Ajak siswa menyampaikan pendapat awal (hipotesis) sebelum masuk ke konsep dan simulasi.
+            </p>
+
+            <div class="space-y-4 mt-4">
+              <!-- Pemantik 1 -->
+              <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                <p class="text-xs font-extrabold text-amber-800 uppercase">Pertanyaan Pemantik 1 (Apersepsi)</p>
+                <p class="font-bold text-slate-900 mt-1 text-sm sm:text-base">
+                  “Mengapa keturunan memiliki beberapa sifat yang mirip dengan induknya?”
+                </p>
+                <textarea id="hipotesis-1" rows="2" placeholder="Ketik jawaban/pendapat siswa di kelas..."
+                  class="mt-2.5 w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-botani-500 focus:outline-none"></textarea>
+              </div>
+
+              <!-- Pemantik 2 -->
+              <div class="p-4 rounded-2xl bg-botani-50/80 border border-botani-200">
+                <p class="text-xs font-extrabold text-botani-800 uppercase">Pertanyaan Pemantik 2 (Rumusan Masalah)</p>
+                <p class="font-bold text-slate-900 mt-1 text-sm sm:text-base">
+                  “Bagaimana sifat dari kedua induk dapat muncul pada keturunannya?”
+                </p>
+                <textarea id="hipotesis-2" rows="2" placeholder="Ketik hipotesis kelas di sini..."
+                  class="mt-2.5 w-full rounded-xl border border-botani-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-botani-500 focus:outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <button onclick="saveHypotheses()" class="px-4 py-2.5 rounded-xl bg-botani-600 hover:bg-botani-700 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+              💾 Simpan Hipotesis Kelas
+            </button>
+            <button onclick="switchTab(2)" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+              <span>Lanjut ke Konsep & Kartu Alel</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asesmen Diagnostik Awal (Sesuai Bagian G.1 RPP) -->
+      <div class="card-surface bg-white rounded-3xl p-5 sm:p-6 border border-sky-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900">🩺 Asesmen Diagnostik Awal (Pertanyaan Lisan / Pemahaman Awal RPP)</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">Cek Kesiapan Belajar Peserta Didik</h3>
+          </div>
+          <button onclick="toggleDiagnosticAnswers()" id="btn-diag-toggle" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">
+            💡 Tampilkan Kunci Jawaban Diagnostik
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+            <p class="text-xs font-extrabold text-sky-800 uppercase">Pertanyaan Diagnostik 1</p>
+            <p class="font-bold text-slate-900 mt-1">1. Apa yang dimaksud dengan pewarisan sifat (hereditas)?</p>
+            <input type="text" placeholder="Ketik jawaban singkat siswa..." class="mt-2.5 w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <div class="diag-answer hidden mt-2.5 p-3 rounded-xl bg-white border border-sky-300 text-xs text-slate-700">
+              <strong>Jawaban RPP:</strong> Pewarisan sifat (hereditas) adalah proses penurunan sifat-sifat biologis/genetik dari induk (parental) kepada keturunannya (filial) melalui materi genetik (gen/DNA) di dalam sel kelamin.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+            <p class="text-xs font-extrabold text-sky-800 uppercase">Pertanyaan Diagnostik 2</p>
+            <p class="font-bold text-slate-900 mt-1">2. Mengapa keturunan dapat memiliki sifat yang mirip dengan induknya?</p>
+            <input type="text" placeholder="Ketik jawaban singkat siswa..." class="mt-2.5 w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <div class="diag-answer hidden mt-2.5 p-3 rounded-xl bg-white border border-sky-300 text-xs text-slate-700">
+              <strong>Jawaban RPP:</strong> Karena keturunan menerima separuh materi genetik (alel) dari induk jantan melalui sel sperma dan separuh dari induk betina melalui sel ovum saat pembuahan (fertilisasi).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: KONSEP INTI GENETIKA & KARTU ALEL B/b (DATA COLLECTION)         -->
+    <!-- ===================================================================== -->
+    <section id="tab-2" class="tab-panel space-y-6">
+      <div class="card-surface bg-white rounded-3xl p-5 sm:p-6 border border-botani-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-botani-100 text-botani-800">
+            📚 Tahap 3 Discovery Learning: Data Collection (Pengumpulan Data)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            Konsep Kunci Pewarisan Sifat & Hukum Mendel I
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Pelajari 4 pilar genetika dasar berikut sebelum melakukan percobaan persilangan di laboratorium virtual.
+          </p>
+        </div>
+        <button onclick="switchTab(3)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-botani-600 hover:bg-botani-700 text-white font-bold text-sm transition shadow-sm shrink-0">
+          Ke Lab Simulasi →
+        </button>
+      </div>
+
+      <!-- 4 Kartu Konsep Utama -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Kartu 1: Hukum Mendel I (Hukum Segregasi) -->
+        <div class="card-surface bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-botani-100 text-botani-800">Konsep 1 • Prinsip Utama</span>
+              <span class="text-2xl">🧬</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-3">
+              Hukum Mendel I (Hukum Segregasi)
+            </h3>
+            <p class="text-slate-700 text-sm sm:text-base mt-2 leading-relaxed">
+              <strong>Hukum Mendel I</strong> menyatakan bahwa pada waktu pembentukan sel kelamin (<strong>gamet</strong>), pasangan gen/alel akan <strong>berpisah (bersegregasi) secara bebas</strong> sehingga setiap gamet hanya menerima <strong>satu alel</strong> dari pasangan tersebut.
+            </p>
+
+            <!-- Animasi Mini Segregasi Alel -->
+            <div class="mt-4 p-4 rounded-2xl bg-botani-50 border border-botani-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-botani-900 uppercase">Simulasi Mini Pembentukan Gamet (Bb):</span>
+                <button onclick="toggleMiniSegregation()" id="btn-mini-seg"
+                  class="px-3 py-1 rounded-lg bg-botani-600 hover:bg-botani-700 text-white text-xs font-bold transition">
+                  Pisahkan Alel!
+                </button>
+              </div>
+              <div id="mini-seg-stage" class="h-24 flex items-center justify-center relative bg-white rounded-xl border border-botani-200 overflow-hidden">
+                <!-- Alel Kiri -->
+                <div class="allele-paired-left w-12 h-12 rounded-full bg-botani-600 text-white font-extrabold text-xl flex items-center justify-center shadow-md border-2 border-white z-10">
+                  B
+                </div>
+                <!-- Alel Kanan -->
+                <div class="allele-paired-right w-12 h-12 rounded-full bg-amber-500 text-white font-extrabold text-xl flex items-center justify-center shadow-md border-2 border-white -ml-1 z-10">
+                  b
+                </div>
+                <span id="mini-seg-caption" class="absolute bottom-1.5 text-[11px] font-bold text-slate-500">
+                  Sel Induk Diploid (Bb) — Klik tombol untuk meiosis
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Sifat Dominan vs Resesif -->
+        <div class="card-surface bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Konsep 2 • Ekspresi Sifat</span>
+              <span class="text-2xl">⚖️</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-3">
+              Sifat Dominan vs Sifat Resesif
+            </h3>
+            <div class="space-y-3 mt-3">
+              <div class="p-3.5 rounded-2xl bg-botani-50 border-l-4 border-botani-600">
+                <h4 class="font-extrabold text-botani-900 text-sm sm:text-base">1. Sifat Dominan (Huruf Kapital, misal: B)</h4>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                  Sifat yang <strong>mengalahkan atau menutupi</strong> sifat pasangannya. Cukup ada satu alel dominan (<strong>BB</strong> atau <strong>Bb</strong>), sifat bulat langsung tampak!
+                </p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 border-l-4 border-amber-500">
+                <h4 class="font-extrabold text-amber-900 text-sm sm:text-base">2. Sifat Resesif (Huruf Kecil, misal: b)</h4>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                  Sifat yang <strong>tertutupi</strong> oleh sifat dominan. Sifat keriput hanya muncul apabila berpasangan sesama alel resesif (<strong>bb</strong>).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Genotipe vs Fenotipe -->
+        <div class="card-surface bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800">Konsep 3 • Kode vs Wujud</span>
+            <span class="text-2xl">🔬</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-3">
+            Genotipe vs Fenotipe
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            <strong>Genotipe</strong> adalah susunan gen/alel yang tidak tampak langsung oleh mata (ditulis dengan simbol huruf). <strong>Fenotipe</strong> adalah sifat fisik yang tampak dan dapat diamati.
+          </p>
+
+          <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-100 text-slate-800 font-extrabold">
+                <tr>
+                  <th class="px-3.5 py-2.5">Genotipe</th>
+                  <th class="px-3.5 py-2.5">Jenis Pasangan</th>
+                  <th class="px-3.5 py-2.5">Fenotipe (Tampak)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-white">
+                  <td class="px-3.5 py-2.5 font-extrabold text-botani-700">BB</td>
+                  <td class="px-3.5 py-2.5 text-slate-600">Homozigot Dominan</td>
+                  <td class="px-3.5 py-2.5 font-bold text-slate-900">🟡 Biji Bulat</td>
+                </tr>
+                <tr class="bg-botani-50/40">
+                  <td class="px-3.5 py-2.5 font-extrabold text-botani-700">Bb</td>
+                  <td class="px-3.5 py-2.5 text-slate-600">Heterozigot</td>
+                  <td class="px-3.5 py-2.5 font-bold text-slate-900">🟡 Biji Bulat</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="px-3.5 py-2.5 font-extrabold text-amber-700">bb</td>
+                  <td class="px-3.5 py-2.5 text-slate-600">Homozigot Resesif</td>
+                  <td class="px-3.5 py-2.5 font-bold text-slate-900">🟤 Biji Keriput</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Kartu 4: Kamus Istilah Persilangan -->
+        <div class="card-surface bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800">Konsep 4 • Simbol Diagram</span>
+            <span class="text-2xl">📖</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-3">
+            Istilah Penting dalam Diagram Persilangan
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-extrabold text-botani-700">P (Parental)</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Induk atau tetua yang disilangkan.</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-extrabold text-botani-700">G (Gamet)</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Sel kelamin pembawa satu alel (misal: <strong>B</strong> dan <strong>b</strong>).</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-extrabold text-botani-700">F1 (Filial ke-1)</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Keturunan generasi pertama hasil persilangan P1.</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-extrabold text-botani-700">F2 (Filial ke-2)</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Keturunan generasi kedua hasil persilangan sesama F1.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Simulasi Digital "Kartu Huruf B dan b" (Alat & Bahan RPP) -->
+      <div class="card-surface bg-white rounded-3xl p-6 border-2 border-botani-300 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-ercis-300 text-botani-950">🃏 Alat Peraga Digital RPP: Kartu Huruf B dan b</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+              Simulasi Pembentukan Pasangan Alel dengan Kartu B & b
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Klik dua kartu gamet di bawah ini (1 kartu dari Induk Jantan ♂ dan 1 kartu dari Induk Betina ♀) untuk melihat kombinasi genotipe dan fenotipe yang terbentuk!
+            </p>
+          </div>
+          <button onclick="resetAlleleCards()" class="self-start md:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+            🔄 Acak / Reset Kartu
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center bg-botani-50/60 p-4 rounded-2xl border border-botani-200">
+          <!-- Kartu Gamet Jantan -->
+          <div class="text-center">
+            <p class="text-xs font-extrabold uppercase text-botani-800 mb-2">Pilih 1 Kartu Gamet Induk ♂ (Bb)</p>
+            <div class="flex justify-center gap-3">
+              <button onclick="pickCard('male', 'B')" id="card-m-B" class="w-20 h-24 rounded-2xl bg-botani-600 hover:bg-botani-700 text-white font-black text-3xl shadow-md border-4 border-white transition transform hover:-translate-y-1">
+                B
+              </button>
+              <button onclick="pickCard('male', 'b')" id="card-m-b" class="w-20 h-24 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-3xl shadow-md border-4 border-white transition transform hover:-translate-y-1">
+                b
+              </button>
+            </div>
+          </div>
+
+          <!-- Hasil Gabungan Kartu -->
+          <div class="text-center p-4 rounded-2xl bg-white border-2 border-dashed border-botani-400">
+            <p class="text-xs font-extrabold uppercase text-slate-500">Hasil Pertemuan Gamet</p>
+            <div id="card-combo-result" class="my-2 text-2xl font-black text-slate-400">
+              [ ? ] + [ ? ]
+            </div>
+            <p id="card-combo-pheno" class="text-xs font-bold text-slate-600">
+              Pilih 1 kartu jantan & 1 kartu betina
+            </p>
+          </div>
+
+          <!-- Kartu Gamet Betina -->
+          <div class="text-center">
+            <p class="text-xs font-extrabold uppercase text-amber-900 mb-2">Pilih 1 Kartu Gamet Induk ♀ (Bb)</p>
+            <div class="flex justify-center gap-3">
+              <button onclick="pickCard('female', 'B')" id="card-f-B" class="w-20 h-24 rounded-2xl bg-botani-600 hover:bg-botani-700 text-white font-black text-3xl shadow-md border-4 border-white transition transform hover:-translate-y-1">
+                B
+              </button>
+              <button onclick="pickCard('female', 'b')" id="card-f-b" class="w-20 h-24 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-3xl shadow-md border-4 border-white transition transform hover:-translate-y-1">
+                b
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: LAB SIMULASI PERSILANGAN BERTINGKAT & LKPD DIGITAL             -->
+    <!-- ===================================================================== -->
+    <section id="tab-3" class="tab-panel space-y-6">
+      <!-- Alur Persilangan Bertingkat RPP: P1 -> F1 -> F2 -->
+      <div class="card-surface bg-gradient-to-r from-botani-50 to-amber-50/70 rounded-3xl p-5 sm:p-6 border border-botani-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-botani-700 text-white">🌱 Alur Eksperimen Mendel Sesuai LKPD RPP</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+              Jejak Persilangan Bertingkat: Induk (P1) → Keturunan 1 (F1) → Keturunan 2 (F2)
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleRemedialGuide()" id="btn-remedial" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-xs transition">
+              🧭 Panduan Langkah (Remedial)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Kartu Tahap P1 -> F1 -> F2 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div onclick="applyPreset('BB', 'bb')" class="cursor-pointer p-4 rounded-2xl bg-white border-2 border-botani-300 hover:border-botani-600 transition shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-botani-700">Langkah 1 • Induk Awal (P1)</span>
+              <span class="text-xs font-bold text-botani-600">Klik Simulasi →</span>
+            </div>
+            <p class="font-extrabold text-slate-900 text-base mt-1">Bulat (BB) × Keriput (bb)</p>
+            <p class="text-xs text-slate-600 mt-1">Gamet P1: <strong>B</strong> × <strong>b</strong>. Menghasilkan keturunan pertama (F1) 100% bergenotipe <strong>Bb</strong>.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border-2 border-ercis-400 shadow-xs">
+            <span class="text-xs font-extrabold uppercase text-amber-800">Langkah 2 • Keturunan Pertama (F1)</span>
+            <p class="font-extrabold text-slate-900 text-base mt-1">100% Biji Bulat Heterozigot (Bb)</p>
+            <p class="text-xs text-slate-600 mt-1">Alel <strong>B</strong> menutupi alel <strong>b</strong>. Sifat keriput tidak hilang, melainkan tersimpan secara resesif.</p>
+          </div>
+
+          <div onclick="applyPreset('Bb', 'Bb')" class="cursor-pointer p-4 rounded-2xl bg-white border-2 border-botani-600 hover:bg-botani-50 transition shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-botani-800">Langkah 3 • Sesama F1 (F2)</span>
+              <span class="text-xs font-bold text-botani-700">Klik Simulasi →</span>
+            </div>
+            <p class="font-extrabold text-slate-900 text-base mt-1">Persilangan Bb × Bb</p>
+            <p class="text-xs text-slate-600 mt-1">Rasio Genotipe: <strong>1 BB : 2 Bb : 1 bb</strong><br/>Rasio Fenotipe: <strong>3 Bulat : 1 Keriput</strong></p>
+          </div>
+        </div>
+
+        <!-- Panduan Remedial 4 Langkah (Tersembunyi default) -->
+        <div id="remedial-guide-box" class="hidden mt-4 p-4 rounded-2xl bg-sky-50 border border-sky-300 text-xs sm:text-sm text-slate-800">
+          <p class="font-extrabold text-sky-900 mb-1.5">🧭 Panduan Remedial: 4 Langkah Mudah Menyelesaikan Diagram Persilangan</p>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700">
+            <li><strong>Tentukan Parental (P):</strong> Tuliskan genotipe kedua induk (misal: <strong>Bb × Bb</strong>).</li>
+            <li><strong>Pisahkan Gamet (G):</strong> Sesuai Hukum Mendel I, pisahkan hurufnya (<strong>Bb</strong> menjadi gamet <strong>B</strong> dan <strong>b</strong>).</li>
+            <li><strong>Gabungkan di Kotak Punnett:</strong> Pertemukan gamet baris dan kolom (tulis huruf kapital di depan, contoh: <strong>Bb</strong> bukan bB).</li>
+            <li><strong>Hitung Rasio:</strong> Hitung jumlah masing-masing huruf untuk <em>Genotipe</em>, dan kelompokkan yang punya huruf kapital <strong>B</strong> sebagai <em>Bulat</em> untuk <em>Fenotipe</em>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Header Lab -->
+      <div class="card-surface bg-white rounded-3xl p-5 sm:p-6 border border-botani-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-botani-100 text-botani-800">
+              🧪 Tahap 4 Discovery Learning: Data Processing (Pengolahan Data)
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+              Laboratorium Simulasi Gamet & Persilangan Monohibrid
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              Pilih genotipe induk (utama maupun variasi pengayaan), amati pemisahan alel, lalu lengkapi Kotak Punnett!
+            </p>
+          </div>
+
+          <!-- Preset Skenario RPP & Pengayaan -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyPreset('BB', 'bb')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-botani-100 text-slate-800 hover:text-botani-900 border border-slate-300 transition">
+              1. P1: BB × bb
+            </button>
+            <button onclick="applyPreset('Bb', 'Bb')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-botani-600 hover:bg-botani-700 text-white shadow-sm transition">
+              2. Utama RPP: Bb × Bb
+            </button>
+            <button onclick="applyPreset('Bb', 'bb')" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+              3. Pengayaan: Bb × bb
+            </button>
+            <button onclick="applyPreset('BB', 'Bb')" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 transition">
+              4. Pengayaan: BB × Bb
+            </button>
+            <button onclick="applyPreset('bb', 'bb')" class="px-3 py-2 rounded-xl text-xs font-bold bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 transition">
+              5. Pengayaan: bb × bb
+            </button>
+          </div>
+        </div>
+
+        <!-- Langkah 1: Pemilihan Induk & Animasi Segregasi Gamet -->
+        <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Induk 1 -->
+          <div class="lg:col-span-4 bg-botani-50/70 rounded-2xl p-4 border border-botani-200 text-center">
+            <label for="parent1-select" class="block text-xs font-extrabold uppercase tracking-wider text-botani-800">
+              Induk 1 (Parental Jantan ♂)
+            </label>
+            <select id="parent1-select" onchange="updateSimulation(false)"
+              class="mt-2 w-full rounded-xl border-2 border-botani-500 bg-white px-3 py-2 font-extrabold text-slate-900 text-sm sm:text-base focus:outline-none">
+              <option value="BB">BB — Biji Bulat (Homozigot Dominan)</option>
+              <option value="Bb" selected>Bb — Biji Bulat (Heterozigot)</option>
+              <option value="bb">bb — Biji Keriput (Homozigot Resesif)</option>
+            </select>
+            <!-- Visualisasi Gamet Induk 1 -->
+            <div class="mt-4">
+              <span class="text-[11px] font-bold text-slate-500 uppercase">Gamet Induk 1 (Hukum Segregasi):</span>
+              <div id="p1-gamete-stage" class="mt-2 h-16 flex items-center justify-center">
+                <div id="p1-g1" class="allele-paired-left w-12 h-12 rounded-full bg-botani-600 text-white font-extrabold text-lg flex items-center justify-center shadow border-2 border-white">B</div>
+                <div id="p1-g2" class="allele-paired-right w-12 h-12 rounded-full bg-amber-500 text-white font-extrabold text-lg flex items-center justify-center shadow border-2 border-white -ml-1">b</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Segregasi di Tengah -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-ercis-400 text-botani-950 font-black text-2xl flex items-center justify-center shadow">
+              ×
+            </div>
+            <button onclick="triggerGameteSegregation()" id="btn-segregate"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-gradient-to-r from-botani-600 to-emerald-600 hover:from-botani-700 hover:to-emerald-700 text-white font-extrabold text-sm shadow-md active:scale-95 transition flex items-center justify-center gap-2">
+              <span>🧬</span>
+              <span>Pisahkan Alel Menjadi Gamet</span>
+            </button>
+            <p id="segregation-status" class="text-xs text-slate-600 font-medium max-w-xs">
+              Klik tombol di atas untuk memisahkan pasangan alel induk menjadi sel gamet tunggal!
+            </p>
+          </div>
+
+          <!-- Induk 2 -->
+          <div class="lg:col-span-4 bg-amber-50/60 rounded-2xl p-4 border border-amber-200 text-center">
+            <label for="parent2-select" class="block text-xs font-extrabold uppercase tracking-wider text-amber-900">
+              Induk 2 (Parental Betina ♀)
+            </label>
+            <select id="parent2-select" onchange="updateSimulation(false)"
+              class="mt-2 w-full rounded-xl border-2 border-amber-500 bg-white px-3 py-2 font-extrabold text-slate-900 text-sm sm:text-base focus:outline-none">
+              <option value="BB">BB — Biji Bulat (Homozigot Dominan)</option>
+              <option value="Bb" selected>Bb — Biji Bulat (Heterozigot)</option>
+              <option value="bb">bb — Biji Keriput (Homozigot Resesif)</option>
+            </select>
+            <!-- Visualisasi Gamet Induk 2 -->
+            <div class="mt-4">
+              <span class="text-[11px] font-bold text-slate-500 uppercase">Gamet Induk 2 (Hukum Segregasi):</span>
+              <div id="p2-gamete-stage" class="mt-2 h-16 flex items-center justify-center">
+                <div id="p2-g1" class="allele-paired-left w-12 h-12 rounded-full bg-botani-600 text-white font-extrabold text-lg flex items-center justify-center shadow border-2 border-white">B</div>
+                <div id="p2-g2" class="allele-paired-right w-12 h-12 rounded-full bg-amber-500 text-white font-extrabold text-lg flex items-center justify-center shadow border-2 border-white -ml-1">b</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Langkah 2 & 3: Kotak Punnett Interaktif + Rekapitulasi Rasio -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Kotak Punnett (7 Kolom) -->
+        <div class="lg:col-span-7 card-surface bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">
+                Diagram Kotak Punnett (2 × 2)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Kombinasi pertemuan gamet jantan dan betina menghasilkan keturunan (Filial).
+              </p>
+            </div>
+
+            <!-- Switch Mode Otomatis vs Latihan Siswa -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button onclick="setPunnettMode('auto')" id="mode-auto-btn"
+                class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-botani-800 shadow-xs transition">
+                👁️ Mode Otomatis
+              </button>
+              <button onclick="setPunnettMode('practice')" id="mode-practice-btn"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                ✏️ Latihan Siswa
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabel Punnett -->
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-center">
+              <thead>
+                <tr>
+                  <th class="p-3 bg-slate-100 border border-slate-300 rounded-tl-2xl text-xs font-extrabold text-slate-600 w-24">
+                    Gamet ♀ \ ♂
+                  </th>
+                  <th class="p-3 bg-botani-100 border border-slate-300 text-lg font-extrabold text-botani-900" id="punnett-col-1">
+                    B
+                  </th>
+                  <th class="p-3 bg-botani-100 border border-slate-300 rounded-tr-2xl text-lg font-extrabold text-botani-900" id="punnett-col-2">
+                    b
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Baris 1 -->
+                <tr>
+                  <th class="p-3 bg-amber-100 border border-slate-300 text-lg font-extrabold text-amber-900" id="punnett-row-1">
+                    B
+                  </th>
+                  <td id="cell-0-0" class="p-3 sm:p-4 border border-slate-300 bg-white align-middle min-w-[120px] h-32">
+                    <!-- Diisi JS -->
+                  </td>
+                  <td id="cell-0-1" class="p-3 sm:p-4 border border-slate-300 bg-white align-middle min-w-[120px] h-32">
+                    <!-- Diisi JS -->
+                  </td>
+                </tr>
+                <!-- Baris 2 -->
+                <tr>
+                  <th class="p-3 bg-amber-100 border border-slate-300 rounded-bl-2xl text-lg font-extrabold text-amber-900" id="punnett-row-2">
+                    b
+                  </th>
+                  <td id="cell-1-0" class="p-3 sm:p-4 border border-slate-300 bg-white align-middle min-w-[120px] h-32">
+                    <!-- Diisi JS -->
+                  </td>
+                  <td id="cell-1-1" class="p-3 sm:p-4 border border-slate-300 rounded-br-2xl bg-white align-middle min-w-[120px] h-32">
+                    <!-- Diisi JS -->
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tombol Cek Jawaban (Khusus Mode Latihan Siswa) -->
+          <div id="practice-controls" class="hidden mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <p id="practice-feedback" class="text-xs sm:text-sm font-bold text-slate-600">
+              Pilih genotipe yang tepat pada keempat kotak di atas, lalu periksa!
+            </p>
+            <div class="flex gap-2">
+              <button onclick="resetPracticeInputs()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                Reset Isian
+              </button>
+              <button onclick="checkPracticeAnswers()" class="px-4 py-2 rounded-xl bg-botani-600 hover:bg-botani-700 text-white text-xs font-extrabold shadow-sm">
+                ✔️ Periksa Jawaban
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Rekapitulasi Rasio Genotipe & Fenotipe (5 Kolom) -->
+        <div class="lg:col-span-5 card-surface bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📊</span> Rekapitulasi Hasil Keturunan
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Perbandingan otomatis dari 4 kotak kombinasi di samping:
+            </p>
+
+            <!-- Rasio Genotipe -->
+            <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-slate-500">Perbandingan Genotipe</span>
+                <span class="text-xs font-bold text-botani-700 bg-botani-100 px-2 py-0.5 rounded-md">Kode Alel</span>
+              </div>
+              <p id="genotype-ratio-text" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+                1 BB : 2 Bb : 1 bb
+              </p>
+              <p id="genotype-percent-text" class="text-xs font-semibold text-slate-600 mt-0.5">
+                25% BB : 50% Bb : 25% bb
+              </p>
+            </div>
+
+            <!-- Rasio Fenotipe -->
+            <div class="mt-4 p-4 rounded-2xl bg-botani-50 border border-botani-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-botani-800">Perbandingan Fenotipe</span>
+                <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">Sifat Tampak</span>
+              </div>
+              <p id="phenotype-ratio-text" class="text-lg sm:text-xl font-extrabold text-botani-900 mt-1.5">
+                3 Biji Bulat : 1 Biji Keriput
+              </p>
+              <p id="phenotype-percent-text" class="text-xs font-semibold text-botani-700 mt-0.5">
+                75% Bulat : 25% Keriput
+              </p>
+
+              <!-- Visual Bar Persentase -->
+              <div class="mt-3 space-y-2">
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                    <span>🟡 Biji Bulat (Dominan)</span>
+                    <span id="bar-bulat-label">75% (3/4)</span>
+                  </div>
+                  <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="bar-bulat-fill" class="h-full bg-botani-600 rounded-full transition-all duration-500" style="width: 75%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                    <span>🟤 Biji Keriput (Resesif)</span>
+                    <span id="bar-keriput-label">25% (1/4)</span>
+                  </div>
+                  <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="bar-keriput-fill" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 25%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+            <a href="#lkpd-section" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+              Isi LKPD Digital di Bawah ↓
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN LKPD DIGITAL LENGKAP (SESUAI BAGIAN K PADA RPP)              -->
+      <!-- =================================================================== -->
+      <div id="lkpd-section" class="card-surface bg-white rounded-3xl p-5 sm:p-8 border-2 border-botani-300 shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-botani-100 text-botani-800">
+              📝 Lembar Kerja Peserta Didik (LKPD) Digital — Sesuai Bagian K RPP
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">
+              LKPD: Hukum Mendel I (Persilangan Monohibrid)
+            </h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchTab(4)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+              <span>🖥️</span>
+              <span>Kirim ke Mode Presentasi (Tahap 5)</span>
+            </button>
+            <button onclick="resetLKPD()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+              Reset LKPD
+            </button>
+          </div>
+        </div>
+
+        <!-- Identitas Kelompok -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-botani-50 border border-botani-200">
+          <div>
+            <label for="lkpd-nama" class="block text-xs font-extrabold uppercase text-botani-900">Nama / Kelompok</label>
+            <input type="text" id="lkpd-nama" placeholder="Contoh: Kelompok 1 (Andi, Budi, Citra)"
+              class="mt-1.5 w-full rounded-xl border border-botani-300 bg-white px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-botani-500" />
+          </div>
+          <div>
+            <label for="lkpd-kelas" class="block text-xs font-extrabold uppercase text-botani-900">Kelas</label>
+            <input type="text" id="lkpd-kelas" placeholder="Contoh: IX-A"
+              class="mt-1.5 w-full rounded-xl border border-botani-300 bg-white px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-botani-500" />
+          </div>
+        </div>
+
+        <!-- Konteks Soal LKPD dari RPP -->
+        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-sm text-slate-800">
+          <p class="font-extrabold text-amber-900">📌 Kegiatan Pengamatan (Sesuai LKPD RPP):</p>
+          <p class="mt-1">
+            Amatilah contoh persilangan tanaman kacang ercis berikut: <strong>Tanaman berbiji bulat (BB) disilangkan dengan tanaman berbiji keriput (bb)</strong>. Jawablah pertanyaan-pertanyaan berikut secara runtut!
+          </p>
+        </div>
+
+        <!-- Pertanyaan 1 & 2 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-1.5">
+            <label for="lkpd-q1" class="block text-sm font-extrabold text-slate-900">
+              1. Manakah sifat yang dominan dan resesif?
+            </label>
+            <textarea id="lkpd-q1" rows="3" placeholder="Tuliskan sifat dominan dan resesif beserta simbol alelnya..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-botani-500"></textarea>
+            <p id="key-q1" class="hidden text-xs font-semibold text-botani-800 bg-botani-50 p-2.5 rounded-xl border border-botani-200">
+              ✅ Kunci: Sifat dominan adalah <strong>biji bulat (B)</strong>, sedangkan sifat resesif adalah <strong>biji keriput (b)</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="lkpd-q2" class="block text-sm font-extrabold text-slate-900">
+              2. Tuliskan genotipe dari kedua induk.
+            </label>
+            <textarea id="lkpd-q2" rows="3" placeholder="Tuliskan genotipe induk berbiji bulat dan induk berbiji keriput..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-botani-500"></textarea>
+            <p id="key-q2" class="hidden text-xs font-semibold text-botani-800 bg-botani-50 p-2.5 rounded-xl border border-botani-200">
+              ✅ Kunci: Genotipe induk biji bulat = <strong>BB</strong> (homozigot dominan), dan induk biji keriput = <strong>bb</strong> (homozigot resesif).
+            </p>
+          </div>
+        </div>
+
+        <!-- Pertanyaan 3: Diagram Persilangan F1 (Bb x Bb) -->
+        <div class="space-y-2">
+          <label class="block text-sm font-extrabold text-slate-900">
+            3. Jika keturunan pertama (F1) disilangkan sesamanya (Bb × Bb), buatlah/lengkapilah diagram persilangannya:
+          </label>
+          <div class="max-w-md bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <table class="w-full text-center border-collapse">
+              <thead>
+                <tr>
+                  <th class="p-2 border border-slate-300 bg-slate-200 text-xs font-extrabold">F1 (Bb × Bb)</th>
+                  <th class="p-2 border border-slate-300 bg-botani-100 font-extrabold text-botani-900">B</th>
+                  <th class="p-2 border border-slate-300 bg-botani-100 font-extrabold text-botani-900">b</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="p-2 border border-slate-300 bg-amber-100 font-extrabold text-amber-900">B</th>
+                  <td class="p-2 border border-slate-300 bg-white">
+                    <input id="lkpd-box-1" type="text" maxlength="2" placeholder="?" class="w-16 text-center font-extrabold border border-slate-300 rounded-lg py-1 uppercase" />
+                  </td>
+                  <td class="p-2 border border-slate-300 bg-white">
+                    <input id="lkpd-box-2" type="text" maxlength="2" placeholder="?" class="w-16 text-center font-extrabold border border-slate-300 rounded-lg py-1" />
+                  </td>
+                </tr>
+                <tr>
+                  <th class="p-2 border border-slate-300 bg-amber-100 font-extrabold text-amber-900">b</th>
+                  <td class="p-2 border border-slate-300 bg-white">
+                    <input id="lkpd-box-3" type="text" maxlength="2" placeholder="?" class="w-16 text-center font-extrabold border border-slate-300 rounded-lg py-1" />
+                  </td>
+                  <td class="p-2 border border-slate-300 bg-white">
+                    <input id="lkpd-box-4" type="text" maxlength="2" placeholder="?" class="w-16 text-center font-extrabold border border-slate-300 rounded-lg py-1 lowercase" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="key-q3" class="hidden text-xs font-semibold text-botani-800 bg-botani-50 p-2.5 rounded-xl border border-botani-200">
+            ✅ Kunci Kotak Punnett F2: Kotak 1 = <strong>BB</strong>, Kotak 2 = <strong>Bb</strong>, Kotak 3 = <strong>Bb</strong>, Kotak 4 = <strong>bb</strong>.
+          </p>
+        </div>
+
+        <!-- Pertanyaan 4 & 5 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-1.5">
+            <label for="lkpd-q4" class="block text-sm font-extrabold text-slate-900">
+              4. Tentukan perbandingan genotipe keturunan.
+            </label>
+            <input type="text" id="lkpd-q4" placeholder="Contoh: 1 BB : 2 Bb : 1 bb"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-botani-500" />
+            <p id="key-q4" class="hidden text-xs font-semibold text-botani-800 bg-botani-50 p-2.5 rounded-xl border border-botani-200">
+              ✅ Kunci: <strong>1 BB : 2 Bb : 1 bb</strong> (atau 25% BB : 50% Bb : 25% bb).
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="lkpd-q5" class="block text-sm font-extrabold text-slate-900">
+              5. Tentukan perbandingan fenotipe keturunan.
+            </label>
+            <input type="text" id="lkpd-q5" placeholder="Contoh: 3 bulat : 1 keriput"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-botani-500" />
+            <p id="key-q5" class="hidden text-xs font-semibold text-botani-800 bg-botani-50 p-2.5 rounded-xl border border-botani-200">
+              ✅ Kunci: <strong>3 Biji Bulat : 1 Biji Keriput</strong> (atau 75% bulat : 25% keriput).
+            </p>
+          </div>
+        </div>
+
+        <!-- Kesimpulan (Generalization) -->
+        <div class="space-y-1.5 pt-2 border-t border-slate-200">
+          <label for="lkpd-kesimpulan" class="block text-sm font-extrabold text-botani-900">
+            Kesimpulan Kelompok: Tuliskan kesimpulan kelompok mengenai Hukum Mendel I berdasarkan hasil kegiatan!
+          </label>
+          <textarea id="lkpd-kesimpulan" rows="3" placeholder="Berdasarkan hasil kegiatan, Hukum Mendel I menyatakan bahwa..."
+            class="w-full rounded-xl border-2 border-botani-300 bg-botani-50/30 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-botani-500"></textarea>
+          <p id="key-kesimpulan" class="hidden text-xs font-semibold text-botani-800 bg-botani-50 p-3 rounded-xl border border-botani-200">
+            ✅ Referensi Kesimpulan: <strong>Hukum Mendel I (Hukum Segregasi)</strong> menyatakan bahwa pasangan alel akan berpisah secara bebas ketika pembentukan sel kelamin (gamet), sehingga setiap gamet hanya membawa satu alel dari pasangan tersebut.
+          </p>
+        </div>
+
+        <!-- Tombol Verifikasi LKPD -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="toggleLKPDKeys()" id="btn-toggle-lkpd-key"
+            class="px-5 py-3 rounded-2xl bg-botani-600 hover:bg-botani-700 text-white font-extrabold text-sm shadow-sm transition">
+            🔍 Tampilkan Kunci Verifikasi & Pembahasan
+          </button>
+          <button onclick="switchTab(4)" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            Lanjut ke Presentasi & Rubrik Nilai →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: VERIFICATION (PRESENTASI), RUBRIK PENILAIAN RPP & GENERALIZATION -->
+    <!-- ===================================================================== -->
+    <section id="tab-4" class="tab-panel space-y-6">
+      <div class="card-surface bg-white rounded-3xl p-5 sm:p-6 border border-botani-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-botani-100 text-botani-800">
+            🎤 Tahap 5 & 6 Discovery Learning: Verification, Rubrik Penilaian & Generalization
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            Presentasi Kelompok, Rubrik Penilaian RPP & Penarikan Kesimpulan
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Perwakilan kelompok mempresentasikan hasil LKPD, kelompok lain memberi tanggapan, dan guru menilai menggunakan rubrik 4 kriteria RPP.
+          </p>
+        </div>
+
+        <button onclick="openPresentationModal()" class="self-start lg:self-auto px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-md transition flex items-center gap-2 shrink-0">
+          <span>🖥️</span>
+          <span>Buka Layar Presentasi LKPD Kelompok</span>
+        </button>
+      </div>
+
+      <!-- Rubrik Penilaian Interaktif 4 Kriteria (Sesuai Bagian H pada RPP) -->
+      <div class="card-surface bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-900">📊 Asesmen Formatif & Rubrik Penilaian (Bagian H RPP)</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+              Kalkulator Rubrik Penilaian Presentasi & LKPD Kelompok
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Pilih skor 1–4 pada setiap kriteria sesuai rubrik RPP. Nilai akhir dihitung otomatis dengan rumus: <strong>Nilai = (Skor diperoleh / 16) × 100</strong>.
+            </p>
+          </div>
+
+          <!-- Kartu Nilai Akhir Otomatis -->
+          <div class="flex items-center gap-4 bg-gradient-to-r from-botani-700 to-emerald-700 text-white px-5 py-3.5 rounded-2xl shadow-md shrink-0">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-botani-100">Total Skor</p>
+              <p class="text-xl font-black"><span id="rubric-raw-score">16</span> <span class="text-xs font-normal">/ 16</span></p>
+            </div>
+            <div class="h-10 w-px bg-white/25"></div>
+            <div>
+              <p class="text-[11px] font-bold uppercase text-ercis-300">Nilai Akhir RPP</p>
+              <p class="text-2xl sm:text-3xl font-black text-ercis-300" id="rubric-final-grade">100</p>
+            </div>
+            <span id="rubric-predicate" class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">Sangat Baik</span>
+          </div>
+        </div>
+
+        <!-- Tabel Rubrik 4 Kriteria RPP -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-100 text-slate-800 font-extrabold">
+              <tr>
+                <th class="p-3.5 border-b border-slate-200 min-w-[180px]">Kriteria Penilaian (RPP)</th>
+                <th class="p-3.5 border-b border-slate-200">Skor 4 (Sangat Baik)</th>
+                <th class="p-3.5 border-b border-slate-200">Skor 3 (Baik)</th>
+                <th class="p-3.5 border-b border-slate-200">Skor 2 (Cukup)</th>
+                <th class="p-3.5 border-b border-slate-200">Skor 1 (Perlu Bimbingan)</th>
+                <th class="p-3.5 border-b border-slate-200 text-center w-28">Pilih Skor</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <!-- Kriteria 1 -->
+              <tr class="bg-white">
+                <td class="p-3.5 font-extrabold text-slate-900">1. Akurasi dan kedalaman materi genetik</td>
+                <td class="p-3.5 text-slate-700">Penjelasan Hukum Mendel I dan konsep genetik sangat tepat dan lengkap</td>
+                <td class="p-3.5 text-slate-600">Penjelasan tepat dengan sedikit kekurangan</td>
+                <td class="p-3.5 text-slate-600">Penjelasan kurang lengkap</td>
+                <td class="p-3.5 text-slate-600">Penjelasan tidak tepat</td>
+                <td class="p-3.5 text-center">
+                  <select id="rubric-c1" onchange="calculateRubricScore()" class="rounded-xl border-2 border-botani-500 bg-botani-50 font-extrabold px-2.5 py-1.5 text-botani-900">
+                    <option value="4" selected>4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                  </select>
+                </td>
+              </tr>
+              <!-- Kriteria 2 -->
+              <tr class="bg-slate-50/50">
+                <td class="p-3.5 font-extrabold text-slate-900">2. Kualitas pedagogik</td>
+                <td class="p-3.5 text-slate-700">Mampu menjelaskan materi secara runtut dan mudah dipahami</td>
+                <td class="p-3.5 text-slate-600">Penjelasan cukup runtut</td>
+                <td class="p-3.5 text-slate-600">Penjelasan kurang runtut</td>
+                <td class="p-3.5 text-slate-600">Belum mampu menjelaskan</td>
+                <td class="p-3.5 text-center">
+                  <select id="rubric-c2" onchange="calculateRubricScore()" class="rounded-xl border-2 border-botani-500 bg-botani-50 font-extrabold px-2.5 py-1.5 text-botani-900">
+                    <option value="4" selected>4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                  </select>
+                </td>
+              </tr>
+              <!-- Kriteria 3 -->
+              <tr class="bg-white">
+                <td class="p-3.5 font-extrabold text-slate-900">3. Kreativitas</td>
+                <td class="p-3.5 text-slate-700">Menyajikan diagram persilangan secara menarik dan tepat</td>
+                <td class="p-3.5 text-slate-600">Diagram cukup menarik dan tepat</td>
+                <td class="p-3.5 text-slate-600">Diagram kurang menarik atau kurang tepat</td>
+                <td class="p-3.5 text-slate-600">Belum mampu membuat diagram</td>
+                <td class="p-3.5 text-center">
+                  <select id="rubric-c3" onchange="calculateRubricScore()" class="rounded-xl border-2 border-botani-500 bg-botani-50 font-extrabold px-2.5 py-1.5 text-botani-900">
+                    <option value="4" selected>4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                  </select>
+                </td>
+              </tr>
+              <!-- Kriteria 4 -->
+              <tr class="bg-slate-50/50">
+                <td class="p-3.5 font-extrabold text-slate-900">4. Komunikasi ilmiah dan orisinalitas</td>
+                <td class="p-3.5 text-slate-700">Menyampaikan hasil dengan jelas, istilah ilmiah tepat, dan hasil kerja mandiri</td>
+                <td class="p-3.5 text-slate-600">Penyampaian cukup jelas dan hasil kerja sebagian besar mandiri</td>
+                <td class="p-3.5 text-slate-600">Penyampaian kurang jelas dan masih bergantung pada bantuan</td>
+                <td class="p-3.5 text-slate-600">Belum mampu menyampaikan hasil dan belum menunjukkan kerja mandiri</td>
+                <td class="p-3.5 text-center">
+                  <select id="rubric-c4" onchange="calculateRubricScore()" class="rounded-xl border-2 border-botani-500 bg-botani-50 font-extrabold px-2.5 py-1.5 text-botani-900">
+                    <option value="4" selected>4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tahap 6: Generalization (Penarikan Kesimpulan Bersama) -->
+      <div class="card-surface bg-gradient-to-br from-botani-800 to-emerald-800 text-white rounded-3xl p-6 shadow-md">
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-ercis-400 text-botani-950">
+          🎓 Tahap 6 Discovery Learning: Generalization (Menarik Kesimpulan)
+        </span>
+        <h3 class="text-xl font-extrabold mt-2.5">
+          Kesimpulan Inti Pembelajaran Hari Ini
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-sm">
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+            <p class="font-extrabold text-ercis-300">1. Bunyi Hukum Mendel I</p>
+            <p class="mt-1 text-botani-50 leading-relaxed">
+              Pasangan alel akan berpisah secara bebas ketika pembentukan sel kelamin (gamet), sehingga setiap gamet hanya membawa satu alel dari pasangan tersebut.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+            <p class="font-extrabold text-ercis-300">2. Dominan vs Resesif</p>
+            <p class="mt-1 text-botani-50 leading-relaxed">
+              Sifat dominan (<strong>B</strong>) menutupi ekspresi sifat resesif (<strong>b</strong>). Sifat resesif baru muncul jika kedua alelnya resesif (<strong>bb</strong>).
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+            <p class="font-extrabold text-ercis-300">3. Rasio Monohibrid Bb × Bb</p>
+            <p class="mt-1 text-botani-50 leading-relaxed">
+              Perbandingan Genotipe = <strong>1 BB : 2 Bb : 1 bb</strong>, sedangkan perbandingan Fenotipe = <strong>3 biji bulat : 1 biji keriput</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PENUTUP (10 MENIT), ASESMEN SUMATIF & REFLEKSI SISWA + GURU    -->
+    <!-- ===================================================================== -->
+    <section id="tab-5" class="tab-panel space-y-6">
+      <div class="card-surface bg-white rounded-3xl p-5 sm:p-6 border border-botani-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-botani-100 text-botani-800">
+            🏆 Kegiatan Penutup (10 Menit) • Asesmen Sumatif & Refleksi RPP
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            Asesmen Sumatif Hukum Mendel I & Refleksi Pembelajaran
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Mencakup seluruh 5 pertanyaan Asesmen Sumatif pada Bagian G.3 RPP ditambah soal variasi pengayaan!
+          </p>
+        </div>
+
+        <!-- Skor Real-time -->
+        <div class="flex items-center gap-3 bg-botani-50 px-4 py-3 rounded-2xl border border-botani-200 shrink-0">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase text-botani-800">Skor Sumatif</p>
+            <p class="text-2xl font-black text-botani-700"><span id="quiz-score">0</span> <span class="text-sm font-bold text-slate-500">/ 100</span></p>
+          </div>
+          <button onclick="resetQuiz()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 transition">
+            🔄 Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Level Soal -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="filterQuiz('all')" id="qfilter-all" class="qfilter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-botani-700 text-white shadow-xs">
+          Semua Soal (8 Soal)
+        </button>
+        <button onclick="filterQuiz('sumatif')" id="qfilter-sumatif" class="qfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-botani-50">
+          5 Soal Wajib Asesmen Sumatif RPP
+        </button>
+        <button onclick="filterQuiz('pengayaan')" id="qfilter-pengayaan" class="qfilter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-botani-50">
+          3 Soal Pengayaan Variasi Genotipe
+        </button>
+      </div>
+
+      <!-- Container Soal Kuis -->
+      <div id="quiz-container" class="space-y-4">
+        <!-- Dirender oleh JavaScript -->
+      </div>
+
+      <!-- Refleksi Peserta Didik & Refleksi Guru (Sesuai Bagian J RPP) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Refleksi Peserta Didik -->
+        <div class="card-surface bg-gradient-to-br from-botani-800 to-emerald-800 text-white rounded-3xl p-6 shadow-md">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-ercis-400 text-botani-950">Bagian J.1 RPP</span>
+          <h3 class="text-lg font-extrabold flex items-center gap-2 mt-2">
+            <span>🌟</span> Refleksi Peserta Didik
+          </h3>
+          <p class="text-xs sm:text-sm text-botani-100 mt-1">
+            Centang pernyataan berikut sesuai pemahamanmu hari ini:
+          </p>
+          <div class="space-y-3 mt-4">
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 cursor-pointer border border-white/15">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-ercis-400 rounded" />
+              <span class="text-xs sm:text-sm font-medium">1. Apakah saya sudah memahami Hukum Mendel I?</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 cursor-pointer border border-white/15">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-ercis-400 rounded" />
+              <span class="text-xs sm:text-sm font-medium">2. Apakah saya dapat membedakan sifat dominan dan resesif?</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 cursor-pointer border border-white/15">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-ercis-400 rounded" />
+              <span class="text-xs sm:text-sm font-medium">3. Apakah saya dapat menyelesaikan persilangan monohibrid sederhana?</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Refleksi Guru -->
+        <div class="card-surface bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">Bagian J.2 RPP</span>
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2 mt-2">
+            <span>👩‍🏫</span> Refleksi Guru & Tindak Lanjut
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Catatan evaluasi keterlaksanaan pembelajaran di kelas:
+          </p>
+          <div class="space-y-3 mt-4 text-xs sm:text-sm">
+            <div>
+              <label class="font-bold text-slate-800 block mb-1">1. Apakah tujuan pembelajaran sudah tercapai?</label>
+              <select class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-semibold">
+                <option>Tercapai sepenuhnya (≥ 85% peserta didik tuntas)</option>
+                <option>Tercapai sebagian (perlu penguatan pada diagram persilangan)</option>
+                <option>Belum tercapai (memerlukan pembelajaran remedial)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-slate-800 block mb-1">2. Apakah media pembelajaran membantu pemahaman peserta didik?</label>
+              <select class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-semibold">
+                <option>Sangat membantu visualisasi pemisahan alel dan kotak Punnett</option>
+                <option>Cukup membantu, perlu pendampingan saat pengerjaan LKPD</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-slate-800 block mb-1">3. Bagian materi apa yang masih perlu diperjelas?</label>
+              <input type="text" placeholder="Catat bagian materi untuk penguatan / pertemuan berikutnya (Hukum Mendel II)..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-botani-500" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Capaian Pembelajaran (CP) & 5 Tujuan Pembelajaran (TP) RPP -->
+  <div id="cp-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border-4 border-botani-600">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-botani-100 text-botani-800">IDENTITAS & KURIKULUM RPP</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-1">Capaian Pembelajaran (CP) & Tujuan Pembelajaran (TP)</h3>
+        </div>
+        <button onclick="toggleCPModal()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 font-extrabold text-lg">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+          <div><span class="text-slate-500 block">Satuan Pendidikan:</span><strong>SMP/MTs</strong></div>
+          <div><span class="text-slate-500 block">Mata Pelajaran:</span><strong>IPA (Fase D / Kelas IX)</strong></div>
+          <div><span class="text-slate-500 block">Semester / TA:</span><strong>Genap / 2026/2027</strong></div>
+          <div><span class="text-slate-500 block">Materi / Submateri:</span><strong>Pewarisan Sifat / Hukum Mendel I</strong></div>
+          <div><span class="text-slate-500 block">Alokasi Waktu:</span><strong>1 Pertemuan (2 × 40 menit)</strong></div>
+          <div><span class="text-slate-500 block">Model & Pendekatan:</span><strong>Discovery Learning + Deep Learning</strong></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-botani-50 border border-botani-200">
+          <p class="text-xs font-extrabold uppercase text-botani-900">B. Capaian Pembelajaran (CP) Fase D</p>
+          <p class="mt-1 leading-relaxed font-medium">
+            Pada akhir Fase D, peserta didik mampu memahami dan menganalisis pewarisan sifat serta keterkaitannya dengan materi genetik dalam kehidupan makhluk hidup.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+          <p class="text-xs font-extrabold uppercase text-amber-900 mb-2">C. Tujuan Pembelajaran (Ceklis Ketercapaian Kelas)</p>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 accent-botani-600 rounded" />
+              <span>1. Menjelaskan pengertian Hukum Mendel I dengan benar.</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 accent-botani-600 rounded" />
+              <span>2. Mengidentifikasi perbedaan sifat dominan dan resesif.</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 accent-botani-600 rounded" />
+              <span>3. Menjelaskan proses pemisahan pasangan alel saat pembentukan gamet.</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 accent-botani-600 rounded" />
+              <span>4. Menyelesaikan contoh persilangan monohibrid sederhana menggunakan diagram persilangan.</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 accent-botani-600 rounded" />
+              <span>5. Mengomunikasikan hasil diskusi mengenai pewarisan sifat secara sederhana.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-200 flex justify-end">
+        <button onclick="toggleCPModal()" class="px-5 py-2.5 rounded-xl bg-botani-600 hover:bg-botani-700 text-white font-bold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Presentasi Kelompok (Untuk LCD Kelas) -->
+  <div id="presentation-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border-4 border-botani-600">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-botani-100 text-botani-800">PRESENTASI HASIL DISKUSI KELOMPOK</span>
+          <h3 id="pres-header" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Kelompok Siswa — Kelas IX</h3>
+        </div>
+        <button onclick="closePresentationModal()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 font-extrabold text-lg">
+          ✕
+        </button>
+      </div>
+
+      <div id="pres-body" class="mt-5 space-y-4 text-sm sm:text-base text-slate-800">
+        <!-- Diisi otomatis dari input LKPD -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end">
+        <button onclick="closePresentationModal()" class="px-5 py-2.5 rounded-xl bg-botani-600 hover:bg-botani-700 text-white font-bold text-sm">
+          Tutup Mode Presentasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    Media Pembelajaran Interaktif IPA Kelas IX SMP/MTs (Fase D) • Semester Genap TA 2026/2027 • Materi: Pewarisan Sifat — Hukum Mendel I (Hukum Segregasi)
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIKA INTERAKTIF                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. UTILITAS UI (TOAST, TIMER RPP 2x40 MENIT, MODAL CP, TAB NAVIGATION)
+    // -----------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(message, icon = '🌱') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Timer Alokasi Waktu RPP (10m Pendahuluan -> 60m Inti -> 10m Penutup)
+    const timerPhases = [
+      { name: 'Pendahuluan 10m', seconds: 10 * 60 },
+      { name: 'Kegiatan Inti 60m', seconds: 60 * 60 },
+      { name: 'Penutup 10m', seconds: 10 * 60 }
+    ];
+    let currentPhaseIdx = 0;
+    let remainingSeconds = timerPhases[0].seconds;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleClassTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '▶';
+      } else {
+        btn.textContent = '⏸';
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            document.getElementById('class-timer-display').textContent = formatTime(remainingSeconds);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = '▶';
+            showToast(`Waktu tahap ${timerPhases[currentPhaseIdx].name} selesai!`, '⏰');
+          }
+        }, 1000);
+      }
+    }
+
+    function cycleTimerPhase() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('btn-timer-toggle').textContent = '▶';
+      }
+      currentPhaseIdx = (currentPhaseIdx + 1) % timerPhases.length;
+      remainingSeconds = timerPhases[currentPhaseIdx].seconds;
+      document.getElementById('timer-phase-badge').textContent = timerPhases[currentPhaseIdx].name;
+      document.getElementById('class-timer-display').textContent = formatTime(remainingSeconds);
+      showToast(`Timer diatur ke tahap: ${timerPhases[currentPhaseIdx].name}`, '⏱️');
+    }
+
+    function toggleCPModal() {
+      document.getElementById('cp-modal').classList.toggle('hidden');
+    }
+
+    function switchTab(tabNumber) {
+      // Sembunyikan semua panel
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      // Reset tombol navigasi
+      document.querySelectorAll('.tab-nav-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-white', 'text-botani-800', 'shadow');
+        btn.classList.add('bg-white/10', 'text-white');
+        const badge = btn.querySelector('span:first-child');
+        if (badge) {
+          badge.classList.remove('bg-botani-600', 'text-white');
+          badge.classList.add('bg-white/20', 'text-white');
+        }
+      });
+
+      // Aktifkan tab terpilih
+      const activePanel = document.getElementById(`tab-${tabNumber}`);
+      const activeBtn = document.getElementById(`tab-btn-${tabNumber}`);
+      if (activePanel) activePanel.classList.add('active');
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'bg-white', 'text-botani-800', 'shadow');
+        activeBtn.classList.remove('bg-white/10', 'text-white');
+        const badge = activeBtn.querySelector('span:first-child');
+        if (badge) {
+          badge.classList.add('bg-botani-600', 'text-white');
+          badge.classList.remove('bg-white/20');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleProjectorMode() {
+      document.body.classList.toggle('projector-mode');
+      const isProj = document.body.classList.contains('projector-mode');
+      document.getElementById('projector-label').textContent = isProj ? 'Proyektor: AKTIF' : 'Mode Proyektor';
+      showToast(isProj ? 'Mode Proyektor aktif: Teks diperbesar & kontras tinggi!' : 'Kembali ke tampilan standar.', '🖥️');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('Browser membatasi layar penuh otomatis, gunakan tombol F11.', 'ℹ️');
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. TAB 1: INSPEKSI BIJI ERCIS & HIPOTESIS KELAS
+    // -----------------------------------------------------------------------
+    function inspectPea(type) {
+      const cardBulat = document.getElementById('pea-card-bulat');
+      const cardKeriput = document.getElementById('pea-card-keriput');
+      const title = document.getElementById('pea-inspect-title');
+      const desc = document.getElementById('pea-inspect-desc');
+
+      if (type === 'bulat') {
+        cardBulat.classList.replace('border-slate-200', 'border-botani-500');
+        cardBulat.classList.add('bg-botani-50/70');
+        cardKeriput.classList.replace('border-amber-500', 'border-slate-200');
+        title.textContent = 'Hasil Pengamatan: Kacang Ercis Biji Bulat (Dominan)';
+        desc.innerHTML = 'Biji bulat mengandung pati amilopektin yang banyak sehingga menahan air dengan baik dan permukaannya tetap licin saat kering. Dalam genetika Mendel, sifat bulat bersifat <strong>dominan (B)</strong> sehingga menutupi ekspresi sifat keriput apabila berada dalam satu pasangan (<strong>Bb</strong>).';
+      } else {
+        cardKeriput.classList.replace('border-slate-200', 'border-amber-500');
+        cardKeriput.classList.add('bg-amber-50/80');
+        cardBulat.classList.replace('border-botani-500', 'border-slate-200');
+        title.textContent = 'Hasil Pengamatan: Kacang Ercis Biji Keriput (Resesif)';
+        desc.innerHTML = 'Biji keriput memiliki kadar gula bebas lebih tinggi sehingga kehilangan air saat matang dan permukaannya mengkerut. Sifat keriput bersifat <strong>resesif (b)</strong> sehingga baru akan tampak apabila kedua alelnya resesif (<strong>bb</strong>).';
+      }
+    }
+
+    function saveHypotheses() {
+      const h1 = document.getElementById('hipotesis-1').value.trim();
+      const h2 = document.getElementById('hipotesis-2').value.trim();
+      if (!h1 && !h2) {
+        showToast('Silakan ketik minimal satu hipotesis diskusi kelas terlebih dahulu.', '✏️');
+        return;
+      }
+      showToast('Hipotesis diskusi kelas berhasil dicatat di papan layar!', '✅');
+    }
+
+    let diagVisible = false;
+    function toggleDiagnosticAnswers() {
+      diagVisible = !diagVisible;
+      document.querySelectorAll('.diag-answer').forEach(el => {
+        if (diagVisible) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+      document.getElementById('btn-diag-toggle').textContent = diagVisible
+        ? '🙈 Sembunyikan Kunci Diagnostik'
+        : '💡 Tampilkan Kunci Jawaban Diagnostik';
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. TAB 2: ANIMASI MINI SEGREGASI ALEL & KARTU ALEL B/b
+    // -----------------------------------------------------------------------
+    let miniSegregated = false;
+    function toggleMiniSegregation() {
+      const stage = document.getElementById('mini-seg-stage');
+      const btn = document.getElementById('btn-mini-seg');
+      const caption = document.getElementById('mini-seg-caption');
+      miniSegregated = !miniSegregated;
+      if (miniSegregated) {
+        stage.classList.add('segregated');
+        btn.textContent = 'Satukan Kembali';
+        caption.textContent = 'Gamet 1 membawa (B) & Gamet 2 membawa (b) — Hukum Segregasi!';
+      } else {
+        stage.classList.remove('segregated');
+        btn.textContent = 'Pisahkan Alel!';
+        caption.textContent = 'Sel Induk Diploid (Bb) — Klik tombol untuk meiosis';
+      }
+    }
+
+    let selectedCards = { male: null, female: null };
+    function pickCard(gender, allele) {
+      selectedCards[gender] = allele;
+      const prefix = gender === 'male' ? 'card-m-' : 'card-f-';
+      ['B', 'b'].forEach(a => {
+        const el = document.getElementById(prefix + a);
+        if (a === allele) {
+          el.classList.add('ring-4', 'ring-slate-900', 'scale-105');
+        } else {
+          el.classList.remove('ring-4', 'ring-slate-900', 'scale-105');
+        }
+      });
+
+      const resEl = document.getElementById('card-combo-result');
+      const phenoEl = document.getElementById('card-combo-pheno');
+      const mText = selectedCards.male || '?';
+      const fText = selectedCards.female || '?';
+
+      if (selectedCards.male && selectedCards.female) {
+        const geno = combineAlleles(selectedCards.male, selectedCards.female);
+        const isBulat = geno.includes('B');
+        resEl.innerHTML = `<span class="text-botani-700">[${mText}]</span> + <span class="text-amber-700">[${fText}]</span> = <span class="underline">${geno}</span>`;
+        phenoEl.innerHTML = isBulat
+          ? `🟡 Fenotipe: <strong>Biji Bulat</strong> (Alel B dominan)`
+          : `🟤 Fenotipe: <strong>Biji Keriput</strong> (Homozigot resesif bb)`;
+      } else {
+        resEl.textContent = `[ ${mText} ] + [ ${fText} ]`;
+        phenoEl.textContent = 'Pilih 1 kartu lagi dari pasangan induknya';
+      }
+    }
+
+    function resetAlleleCards() {
+      selectedCards = { male: null, female: null };
+      ['card-m-B', 'card-m-b', 'card-f-B', 'card-f-b'].forEach(id => {
+        document.getElementById(id).classList.remove('ring-4', 'ring-slate-900', 'scale-105');
+      });
+      document.getElementById('card-combo-result').textContent = '[ ? ] + [ ? ]';
+      document.getElementById('card-combo-pheno').textContent = 'Pilih 1 kartu jantan & 1 kartu betina';
+    }
+
+    function toggleRemedialGuide() {
+      document.getElementById('remedial-guide-box').classList.toggle('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. TAB 3: LABORATORIUM SIMULASI PERSILANGAN MONOHIBRID
+    // -----------------------------------------------------------------------
+    let punnettMode = 'auto'; // 'auto' atau 'practice'
+    let isGameteSegregated = false;
+
+    function getAlleles(genotype) {
+      return [genotype[0], genotype[1]];
+    }
+
+    function combineAlleles(a1, a2) {
+      // Konvensi genetika: huruf kapital selalu ditulis di depan (misal b + B -> Bb)
+      if (a1 === a2) return a1 + a2;
+      return a1 === a1.toUpperCase() ? a1 + a2 : a2 + a1;
+    }
+
+    function getSeedSVG(isRound) {
+      if (isRound) {
+        return `
+          <svg class="w-10 h-10 mx-auto" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="24" fill="#eab308" stroke="#854d0e" stroke-width="2.5"/>
+            <ellipse cx="24" cy="23" rx="6" ry="3.5" transform="rotate(-25 24 23)" fill="#fef9c3" opacity="0.7"/>
+          </svg>
+        `;
+      } else {
+        return `
+          <svg class="w-10 h-10 mx-auto" viewBox="0 0 64 64">
+            <path d="M32 9 C40 8, 48 13, 52 20 C56 27, 55 36, 52 43 C48 50, 41 56, 32 56 C23 56, 15 51, 12 44 C8 36, 9 26, 14 19 C19 12, 25 9, 32 9 Z"
+              fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+            <path d="M20 23 Q28 28 24 37 M42 20 Q35 30 44 39 M26 44 Q33 39 39 46" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+    }
+
+    function applyPreset(p1, p2) {
+      document.getElementById('parent1-select').value = p1;
+      document.getElementById('parent2-select').value = p2;
+      updateSimulation(true);
+      showToast(`Skenario persilangan ${p1} × ${p2} dimuat!`, '🧪');
+    }
+
+    function triggerGameteSegregation() {
+      const s1 = document.getElementById('p1-gamete-stage');
+      const s2 = document.getElementById('p2-gamete-stage');
+      const status = document.getElementById('segregation-status');
+      
+      // Reset dulu agar animasi berulang terasa hidup
+      s1.classList.remove('segregated');
+      s2.classList.remove('segregated');
+      void s1.offsetWidth; // trigger reflow
+      s1.classList.add('segregated');
+      s2.classList.add('segregated');
+      isGameteSegregated = true;
+
+      const p1 = document.getElementById('parent1-select').value;
+      const p2 = document.getElementById('parent2-select').value;
+      status.innerHTML = `<span class="text-botani-700 font-bold">✔️ Hukum Mendel I Terjadi:</span> Induk (${p1}) terpisah menjadi gamet <strong>${p1[0]}</strong> & <strong>${p1[1]}</strong>, Induk (${p2}) menjadi <strong>${p2[0]}</strong> & <strong>${p2[1]}</strong>.`;
+    }
+
+    function setPunnettMode(mode) {
+      punnettMode = mode;
+      const autoBtn = document.getElementById('mode-auto-btn');
+      const pracBtn = document.getElementById('mode-practice-btn');
+      const pracControls = document.getElementById('practice-controls');
+
+      if (mode === 'auto') {
+        autoBtn.classList.add('bg-white', 'text-botani-800', 'shadow-xs', 'font-extrabold');
+        autoBtn.classList.remove('text-slate-600', 'font-bold');
+        pracBtn.classList.remove('bg-white', 'text-botani-800', 'shadow-xs', 'font-extrabold');
+        pracBtn.classList.add('text-slate-600', 'font-bold');
+        pracControls.classList.add('hidden');
+      } else {
+        pracBtn.classList.add('bg-white', 'text-botani-800', 'shadow-xs', 'font-extrabold');
+        pracBtn.classList.remove('text-slate-600', 'font-bold');
+        autoBtn.classList.remove('bg-white', 'text-botani-800', 'shadow-xs', 'font-extrabold');
+        autoBtn.classList.add('text-slate-600', 'font-bold');
+        pracControls.classList.remove('hidden');
+      }
+      updateSimulation(false);
+    }
+
+    function updateSimulation(autoSegregate = false) {
+      const p1 = document.getElementById('parent1-select').value;
+      const p2 = document.getElementById('parent2-select').value;
+      const [g1a, g1b] = getAlleles(p1);
+      const [g2a, g2b] = getAlleles(p2);
+
+      // Update lingkaran gamet
+      const badges = [
+        { id: 'p1-g1', val: g1a },
+        { id: 'p1-g2', val: g1b },
+        { id: 'p2-g1', val: g2a },
+        { id: 'p2-g2', val: g2b },
+      ];
+      badges.forEach(b => {
+        const el = document.getElementById(b.id);
+        el.textContent = b.val;
+        if (b.val === 'B') {
+          el.className = el.className.replace(/bg-amber-\d+/g, 'bg-botani-600');
+          if (!el.classList.contains('bg-botani-600')) el.classList.add('bg-botani-600');
+        } else {
+          el.className = el.className.replace(/bg-botani-\d+/g, 'bg-amber-500');
+          if (!el.classList.contains('bg-amber-500')) el.classList.add('bg-amber-500');
+        }
+      });
+
+      if (autoSegregate) {
+        triggerGameteSegregation();
+      }
+
+      // Header Kotak Punnett
+      document.getElementById('punnett-col-1').textContent = g1a;
+      document.getElementById('punnett-col-2').textContent = g1b;
+      document.getElementById('punnett-row-1').textContent = g2a;
+      document.getElementById('punnett-row-2').textContent = g2b;
+
+      // Hitung kombinasi 2x2
+      const matrix = [
+        [combineAlleles(g2a, g1a), combineAlleles(g2a, g1b)],
+        [combineAlleles(g2b, g1a), combineAlleles(g2b, g1b)]
+      ];
+
+      let countBB = 0, countBb = 0, countbb = 0;
+
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          const geno = matrix[r][c];
+          if (geno === 'BB') countBB++;
+          else if (geno === 'Bb') countBb++;
+          else countbb++;
+
+          const cell = document.getElementById(`cell-${r}-${c}`);
+          const isRound = geno.includes('B');
+
+          if (punnettMode === 'auto') {
+            cell.className = `p-3 sm:p-4 border border-slate-300 align-middle min-w-[120px] h-32 transition ${isRound ? 'bg-botani-50/60' : 'bg-amber-50/70'}`;
+            cell.innerHTML = `
+              ${getSeedSVG(isRound)}
+              <div class="text-lg font-black mt-1 ${isRound ? 'text-botani-800' : 'text-amber-800'}">${geno}</div>
+              <div class="text-xs font-bold text-slate-600">${isRound ? 'Biji Bulat' : 'Biji Keriput'}</div>
+            `;
+          } else {
+            cell.className = 'p-3 sm:p-4 border border-slate-300 bg-slate-50 align-middle min-w-[120px] h-32';
+            cell.innerHTML = `
+              <div class="text-xs font-bold text-slate-500 mb-1.5">Isi Genotipe:</div>
+              <select data-expected="${geno}" class="punnett-input w-24 rounded-xl border-2 border-slate-300 bg-white px-2 py-1.5 text-center font-extrabold text-base focus:border-botani-500 focus:outline-none">
+                <option value="">-- ? --</option>
+                <option value="BB">BB</option>
+                <option value="Bb">Bb</option>
+                <option value="bb">bb</option>
+              </select>
+              <div class="cell-status text-[11px] font-bold mt-1.5 text-slate-400">Menunggu jawaban</div>
+            `;
+          }
+        }
+      }
+
+      // Update Rekapitulasi Genotipe
+      const genoParts = [];
+      const genoPercents = [];
+      if (countBB > 0) { genoParts.push(`${countBB} BB`); genoPercents.push(`${countBB * 25}% BB`); }
+      if (countBb > 0) { genoParts.push(`${countBb} Bb`); genoPercents.push(`${countBb * 25}% Bb`); }
+      if (countbb > 0) { genoParts.push(`${countbb} bb`); genoPercents.push(`${countbb * 25}% bb`); }
+
+      document.getElementById('genotype-ratio-text').textContent = genoParts.join(' : ');
+      document.getElementById('genotype-percent-text').textContent = genoPercents.join(' : ');
+
+      // Update Rekapitulasi Fenotipe
+      const totalBulat = countBB + countBb;
+      const totalKeriput = countbb;
+      const phenoParts = [];
+      const phenoPercents = [];
+      if (totalBulat > 0) { phenoParts.push(`${totalBulat} Biji Bulat`); phenoPercents.push(`${totalBulat * 25}% Bulat`); }
+      if (totalKeriput > 0) { phenoParts.push(`${totalKeriput} Biji Keriput`); phenoPercents.push(`${totalKeriput * 25}% Keriput`); }
+
+      document.getElementById('phenotype-ratio-text').textContent = phenoParts.join(' : ');
+      document.getElementById('phenotype-percent-text').textContent = phenoPercents.join(' : ');
+
+      // Update Bar Visual
+      const pctBulat = totalBulat * 25;
+      const pctKeriput = totalKeriput * 25;
+      document.getElementById('bar-bulat-fill').style.width = `${pctBulat}%`;
+      document.getElementById('bar-bulat-label').textContent = `${pctBulat}% (${totalBulat}/4)`;
+      document.getElementById('bar-keriput-fill').style.width = `${pctKeriput}%`;
+      document.getElementById('bar-keriput-label').textContent = `${pctKeriput}% (${totalKeriput}/4)`;
+    }
+
+    function checkPracticeAnswers() {
+      const inputs = document.querySelectorAll('.punnett-input');
+      let correctCount = 0;
+      let emptyCount = 0;
+
+      inputs.forEach(sel => {
+        const expected = sel.getAttribute('data-expected');
+        const val = sel.value;
+        const statusEl = sel.parentElement.querySelector('.cell-status');
+
+        if (!val) {
+          emptyCount++;
+          sel.classList.remove('border-botani-600', 'border-red-500');
+          statusEl.textContent = 'Belum dipilih!';
+          statusEl.className = 'cell-status text-[11px] font-bold mt-1.5 text-amber-600';
+        } else if (val === expected) {
+          correctCount++;
+          sel.classList.remove('border-slate-300', 'border-red-500');
+          sel.classList.add('border-botani-600', 'bg-botani-50');
+          const fenotipe = expected.includes('B') ? 'Bulat' : 'Keriput';
+          statusEl.textContent = `✔️ Benar (${fenotipe})`;
+          statusEl.className = 'cell-status text-[11px] font-extrabold mt-1.5 text-botani-700';
+        } else {
+          sel.classList.remove('border-slate-300', 'border-botani-600');
+          sel.classList.add('border-red-500', 'bg-red-50');
+          statusEl.textContent = `❌ Kurang tepat`;
+          statusEl.className = 'cell-status text-[11px] font-extrabold mt-1.5 text-red-600';
+        }
+      });
+
+      const fb = document.getElementById('practice-feedback');
+      if (emptyCount > 0) {
+        fb.innerHTML = `<span class="text-amber-700">⚠️ Masih ada ${emptyCount} kotak yang belum diisi. Lengkapi semua kotak ya!</span>`;
+      } else if (correctCount === 4) {
+        fb.innerHTML = `<span class="text-botani-700">🎉 Hebat! Semua 4 kotak Punnett terisi dengan benar (100% tepat)!</span>`;
+        showToast('Luar biasa! Jawaban Kotak Punnett benar semua!', '🎉');
+      } else {
+        fb.innerHTML = `<span class="text-red-600">Skor latihan: ${correctCount}/4 benar. Periksa kembali pertemuan huruf baris dan kolom!</span>`;
+      }
+    }
+
+    function resetPracticeInputs() {
+      updateSimulation(false);
+      document.getElementById('practice-feedback').textContent = 'Pilih genotipe yang tepat pada keempat kotak di atas, lalu periksa!';
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. TAB 4: LKPD DIGITAL & MODE PRESENTASI KELOMPOK
+    // -----------------------------------------------------------------------
+    let lkpdKeysVisible = false;
+    function toggleLKPDKeys() {
+      lkpdKeysVisible = !lkpdKeysVisible;
+      const keys = ['key-q1', 'key-q2', 'key-q3', 'key-q4', 'key-q5', 'key-kesimpulan'];
+      keys.forEach(id => {
+        const el = document.getElementById(id);
+        if (lkpdKeysVisible) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+      document.getElementById('btn-toggle-lkpd-key').textContent = lkpdKeysVisible
+        ? '🙈 Sembunyikan Kunci Verifikasi'
+        : '🔍 Tampilkan Kunci Verifikasi & Pembahasan';
+    }
+
+    function openPresentationModal() {
+      const nama = document.getElementById('lkpd-nama').value.trim() || 'Kelompok Siswa';
+      const kelas = document.getElementById('lkpd-kelas').value.trim() || 'IX';
+      const q1 = document.getElementById('lkpd-q1').value.trim() || '(Belum diisi)';
+      const q2 = document.getElementById('lkpd-q2').value.trim() || '(Belum diisi)';
+      const b1 = document.getElementById('lkpd-box-1').value.trim() || '?';
+      const b2 = document.getElementById('lkpd-box-2').value.trim() || '?';
+      const b3 = document.getElementById('lkpd-box-3').value.trim() || '?';
+      const b4 = document.getElementById('lkpd-box-4').value.trim() || '?';
+      const q4 = document.getElementById('lkpd-q4').value.trim() || '(Belum diisi)';
+      const q5 = document.getElementById('lkpd-q5').value.trim() || '(Belum diisi)';
+      const kesimpulan = document.getElementById('lkpd-kesimpulan').value.trim() || '(Belum diisi)';
+
+      document.getElementById('pres-header').textContent = `${nama} — Kelas ${kelas}`;
+      document.getElementById('pres-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-extrabold uppercase text-botani-700">1. Sifat Dominan & Resesif</p>
+            <p class="font-semibold mt-1">${escapeHTML(q1)}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-extrabold uppercase text-botani-700">2. Genotipe Kedua Induk (P1)</p>
+            <p class="font-semibold mt-1">${escapeHTML(q2)}</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-botani-50 border border-botani-200">
+          <p class="text-xs font-extrabold uppercase text-botani-800 mb-2">3. Hasil Diagram Persilangan F1 (Bb × Bb)</p>
+          <div class="inline-grid grid-cols-3 gap-1.5 text-center font-extrabold text-sm">
+            <div class="px-3 py-1.5 bg-slate-200 rounded-lg">♀ \ ♂</div>
+            <div class="px-3 py-1.5 bg-botani-200 rounded-lg">B</div>
+            <div class="px-3 py-1.5 bg-botani-200 rounded-lg">b</div>
+            <div class="px-3 py-1.5 bg-amber-200 rounded-lg">B</div>
+            <div class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg">${escapeHTML(b1)}</div>
+            <div class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg">${escapeHTML(b2)}</div>
+            <div class="px-3 py-1.5 bg-amber-200 rounded-lg">b</div>
+            <div class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg">${escapeHTML(b3)}</div>
+            <div class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg">${escapeHTML(b4)}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-extrabold uppercase text-botani-700">4. Perbandingan Genotipe F2</p>
+            <p class="font-extrabold text-lg text-slate-900 mt-1">${escapeHTML(q4)}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-extrabold uppercase text-botani-700">5. Perbandingan Fenotipe F2</p>
+            <p class="font-extrabold text-lg text-slate-900 mt-1">${escapeHTML(q5)}</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300">
+          <p class="text-xs font-extrabold uppercase text-amber-900">6. Kesimpulan Hukum Mendel I</p>
+          <p class="font-bold text-slate-900 mt-1 leading-relaxed">${escapeHTML(kesimpulan)}</p>
+        </div>
+      `;
+      document.getElementById('presentation-modal').classList.remove('hidden');
+    }
+
+    function closePresentationModal() {
+      document.getElementById('presentation-modal').classList.add('hidden');
+    }
+
+    function resetLKPD() {
+      ['lkpd-nama', 'lkpd-kelas', 'lkpd-q1', 'lkpd-q2', 'lkpd-box-1', 'lkpd-box-2', 'lkpd-box-3', 'lkpd-box-4', 'lkpd-q4', 'lkpd-q5', 'lkpd-kesimpulan'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      showToast('Isian LKPD Digital telah dikosongkan.', '🔄');
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // -----------------------------------------------------------------------
+    // 5B. TAB 4: KALKULATOR RUBRIK PENILAIAN RPP (SKOR / 16 * 100)
+    // -----------------------------------------------------------------------
+    function calculateRubricScore() {
+      const c1 = parseInt(document.getElementById('rubric-c1').value, 10);
+      const c2 = parseInt(document.getElementById('rubric-c2').value, 10);
+      const c3 = parseInt(document.getElementById('rubric-c3').value, 10);
+      const c4 = parseInt(document.getElementById('rubric-c4').value, 10);
+      const total = c1 + c2 + c3 + c4;
+      const finalGrade = Math.round((total / 16) * 1000) / 10; // presisi 1 desimal jika perlu
+
+      document.getElementById('rubric-raw-score').textContent = total;
+      document.getElementById('rubric-final-grade').textContent = finalGrade;
+
+      let pred = 'Perlu Bimbingan';
+      if (finalGrade >= 88) pred = 'Sangat Baik';
+      else if (finalGrade >= 75) pred = 'Baik';
+      else if (finalGrade >= 60) pred = 'Cukup';
+      document.getElementById('rubric-predicate').textContent = pred;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. TAB 5: ASESMEN SUMATIF SESUAI BAGIAN G.3 RPP + SOAL PENGAYAAN
+    // -----------------------------------------------------------------------
+    const quizData = [
+      {
+        id: 1,
+        level: 'sumatif',
+        levelLabel: 'Asesmen Sumatif RPP #1 • Pengertian Hukum Mendel I',
+        question: '1. Apa yang dimaksud dengan Hukum Mendel I (Hukum Segregasi)?',
+        options: [
+          'Pasangan alel akan bergabung secara acak saat pembuahan terjadi',
+          'Pasangan alel akan berpisah ketika pembentukan sel kelamin (gamet), sehingga setiap gamet hanya membawa satu alel',
+          'Sifat resesif selalu mengalahkan sifat dominan pada keturunan pertama',
+          'Setiap sel gamet membawa dua pasang alel dari induknya'
+        ],
+        correct: 1,
+        explanation: 'Sesuai RPP: Hukum Mendel I merupakan hukum pewarisan sifat yang menyatakan bahwa pasangan alel akan berpisah ketika pembentukan sel kelamin (gamet). Setiap gamet hanya membawa satu alel dari pasangan tersebut.'
+      },
+      {
+        id: 2,
+        level: 'sumatif',
+        levelLabel: 'Asesmen Sumatif RPP #2 • Sifat Dominan vs Resesif',
+        question: '2. Apa perbedaan utama antara sifat dominan dan sifat resesif?',
+        options: [
+          'Sifat dominan ditulis huruf kecil, sedangkan resesif ditulis huruf kapital',
+          'Sifat dominan hanya muncul jika homozigot, sedangkan resesif selalu muncul',
+          'Sifat dominan mampu menutupi ekspresi sifat pasangannya (muncul pada BB maupun Bb), sedangkan sifat resesif baru muncul jika homozigot resesif (bb)',
+          'Sifat dominan berasal dari induk jantan, sedangkan resesif dari induk betina'
+        ],
+        correct: 2,
+        explanation: 'Sifat dominan (huruf kapital, misal B) mengalahkan/menutupi sifat pasangannya, sedangkan sifat resesif (huruf kecil, misal b) tertutupi oleh sifat dominan dan hanya muncul saat berpasangan bb.'
+      },
+      {
+        id: 3,
+        level: 'sumatif',
+        levelLabel: 'Asesmen Sumatif RPP #3 • Genotipe vs Fenotipe',
+        question: '3. Apa yang dimaksud dengan genotipe dan fenotipe?',
+        options: [
+          'Genotipe adalah sifat fisik yang tampak, sedangkan fenotipe adalah susunan gen penyusunnya',
+          'Genotipe adalah susunan gen/alel yang tidak tampak langsung (ditulis simbol huruf seperti BB, Bb, bb), sedangkan fenotipe adalah sifat fisik yang tampak dan dapat diamati (seperti biji bulat atau keriput)',
+          'Genotipe hanya dimiliki induk, sedangkan fenotipe hanya dimiliki keturunan',
+          'Genotipe adalah sel kelamin jantan, sedangkan fenotipe adalah sel kelamin betina'
+        ],
+        correct: 1,
+        explanation: 'Genotipe merupakan susunan genetik/alel suatu individu (BB, Bb, bb), sedangkan fenotipe adalah perwujudan sifat yang tampak dari luar (biji bulat atau biji keriput).'
+      },
+      {
+        id: 4,
+        level: 'sumatif',
+        levelLabel: 'Asesmen Sumatif RPP #4 • Persilangan Bb × Bb',
+        question: '4. Jika tanaman kacang ercis Bb disilangkan dengan Bb, tentukan kemungkinan genotipe keturunannya!',
+        options: [
+          '3 BB : 1 bb (75% BB : 25% bb)',
+          '1 BB : 2 Bb : 1 bb (25% BB : 50% Bb : 25% bb)',
+          '2 BB : 1 Bb : 1 bb (50% BB : 25% Bb : 25% bb)',
+          '100% Bb'
+        ],
+        correct: 1,
+        explanation: 'Gamet dari Bb adalah B dan b. Hasil persilangan Bb × Bb menghasilkan kemungkinan genotipe 1 BB : 2 Bb : 1 bb (dengan fenotipe 3 biji bulat : 1 biji keriput).'
+      },
+      {
+        id: 5,
+        level: 'sumatif',
+        levelLabel: 'Asesmen Sumatif RPP #5 • Alasan Pemisahan Alel',
+        question: '5. Mengapa pasangan alel harus berpisah saat pembentukan gamet?',
+        options: [
+          'Agar keturunan memiliki jumlah kromosom dua kali lipat dari induknya',
+          'Agar setiap gamet hanya membawa satu alel (haploid) sehingga saat fertilisasi keturunan menerima satu alel dari masing-masing induk dan jumlah kromosom tetap seimbang (diploid)',
+          'Supaya sifat resesif hilang selamanya dari keturunan',
+          'Karena sel gamet tidak membutuhkan materi genetik'
+        ],
+        correct: 1,
+        explanation: 'Pemisahan pasangan alel saat meiosis memastikan setiap gamet membawa satu alel tunggal, sehingga ketika sel gamet jantan dan betina melebur, keturunan memperoleh kembali pasangan alel lengkap dari kedua induknya.'
+      },
+      {
+        id: 6,
+        level: 'pengayaan',
+        levelLabel: 'Pengayaan RPP #6 • Persilangan Induk Galur Murni',
+        question: '6. Tanaman kacang ercis berbiji bulat homozigot (BB) disilangkan dengan tanaman berbiji keriput (bb). Bagaimanakah fenotipe seluruh keturunan pertamanya (F1)?',
+        options: [
+          '100% berbiji keriput',
+          '50% berbiji bulat dan 50% berbiji keriput',
+          '100% berbiji bulat (bergenotipe Bb)',
+          '75% berbiji bulat dan 25% berbiji keriput'
+        ],
+        correct: 2,
+        explanation: 'Persilangan BB × bb menghasilkan 100% keturunan F1 bergenotipe Bb. Karena B (bulat) dominan terhadap b (keriput), seluruh F1 berfenotipe biji bulat.'
+      },
+      {
+        id: 7,
+        level: 'pengayaan',
+        levelLabel: 'Pengayaan RPP #7 • Persilangan Uji (Test Cross)',
+        question: '7. Persilangan uji dilakukan antara tanaman kacang ercis berbiji bulat heterozigot (Bb) dengan tanaman berbiji keriput (bb). Berapa perbandingan fenotipe keturunannya?',
+        options: [
+          '3 biji bulat : 1 biji keriput',
+          '1 biji bulat : 1 biji keriput (50% : 50%)',
+          '100% biji bulat',
+          '100% biji keriput'
+        ],
+        correct: 1,
+        explanation: 'Gamet induk Bb adalah (B, b) dan gamet induk bb adalah (b). Hasil persilangannya adalah 50% Bb (bulat) dan 50% bb (keriput), sehingga rasionya 1 : 1.'
+      },
+      {
+        id: 8,
+        level: 'pengayaan',
+        levelLabel: 'Pengayaan RPP #8 • Variasi Sifat Batang Ercis',
+        question: '8. Pada tanaman ercis, batang tinggi (T) dominan terhadap batang pendek (t). Jika disilangkan tanaman berbatang tinggi homozigot (TT) dengan batang tinggi heterozigot (Tt), bagaimana perbandingan genotipe keturunannya?',
+        options: [
+          '1 TT : 2 Tt : 1 tt',
+          '1 TT : 1 Tt (50% TT : 50% Tt)',
+          '3 TT : 1 tt',
+          '100% Tt'
+        ],
+        correct: 1,
+        explanation: 'Gamet dari TT hanya T, sedangkan gamet dari Tt adalah T dan t. Kombinasi keturunannya adalah 50% TT dan 50% Tt (perbandingan 1 TT : 1 Tt).'
+      }
+    ];
+
+    let userAnswers = {}; // { questionId: selectedIndex }
+    let currentFilter = 'all';
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      const filtered = currentFilter === 'all'
+        ? quizData
+        : quizData.filter(q => q.level === currentFilter);
+
+      filtered.forEach((q, idx) => {
+        const answeredIdx = userAnswers[q.id];
+        const isAnswered = answeredIdx !== undefined;
+
+        const card = document.createElement('div');
+        card.className = 'card-surface bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm';
+
+        let optionsHTML = '';
+        q.options.forEach((opt, optIdx) => {
+          let btnStyle = 'border-slate-200 bg-slate-50/70 hover:bg-botani-50 hover:border-botani-400 text-slate-800';
+          let badge = String.fromCharCode(65 + optIdx);
+
+          if (isAnswered) {
+            if (optIdx === q.correct) {
+              btnStyle = 'border-botani-600 bg-botani-100 text-botani-950 font-bold';
+              badge = '✓';
+            } else if (optIdx === answeredIdx && answeredIdx !== q.correct) {
+              btnStyle = 'border-red-500 bg-red-50 text-red-900 font-bold';
+              badge = '✕';
+            } else {
+              btnStyle = 'border-slate-200 bg-white text-slate-400 opacity-75';
+            }
+          }
+
+          optionsHTML += `
+            <button onclick="answerQuestion(${q.id}, ${optIdx})" ${isAnswered ? 'disabled' : ''}
+              class="w-full text-left p-3.5 rounded-2xl border-2 transition flex items-start gap-3 ${btnStyle}">
+              <span class="w-7 h-7 rounded-lg bg-white border border-current flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">
+                ${badge}
+              </span>
+              <span class="text-sm sm:text-base leading-snug">${opt}</span>
+            </button>
+          `;
+        });
+
+        let feedbackHTML = '';
+        if (isAnswered) {
+          const isRight = answeredIdx === q.correct;
+          feedbackHTML = `
+            <div class="mt-4 p-4 rounded-2xl border ${isRight ? 'bg-botani-50 border-botani-300 text-botani-900' : 'bg-amber-50 border-amber-300 text-amber-950'} text-xs sm:text-sm">
+              <p class="font-extrabold">${isRight ? '🎉 Jawaban Tepat!' : '💡 Pembahasan Konsep:'}</p>
+              <p class="mt-1 leading-relaxed">${q.explanation}</p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700">
+              Soal #${q.id} • ${q.levelLabel}
+            </span>
+          </div>
+          <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+            ${q.question}
+          </h4>
+          <div class="grid grid-cols-1 gap-2.5 mt-4">
+            ${optionsHTML}
+          </div>
+          ${feedbackHTML}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerQuestion(qId, optIdx) {
+      if (userAnswers[qId] !== undefined) return;
+      userAnswers[qId] = optIdx;
+      updateQuizScore();
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      let correct = 0;
+      quizData.forEach(q => {
+        if (userAnswers[q.id] === q.correct) correct++;
+      });
+      const score = Math.round((correct / quizData.length) * 100);
+      document.getElementById('quiz-score').textContent = score;
+    }
+
+    function filterQuiz(level) {
+      currentFilter = level;
+      document.querySelectorAll('.qfilter-btn').forEach(btn => {
+        btn.classList.remove('bg-botani-700', 'text-white', 'font-extrabold', 'shadow-xs');
+        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-bold');
+      });
+      const activeBtn = document.getElementById(`qfilter-${level}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-botani-700', 'text-white', 'font-extrabold', 'shadow-xs');
+        activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-bold');
+      }
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      updateQuizScore();
+      renderQuiz();
+      showToast('Kuis berhasil di-reset. Silakan kerjakan kembali!', '🔄');
+    }
+
+    // -----------------------------------------------------------------------
+    // INISIALISASI HALAMAN SAAT PERTAMA DIMUAT
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSimulation(false);
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
